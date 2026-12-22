@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Navigating the Simulation — A Framework for Orthogonal General Intelligence</title>
-<meta name="description" content="A framework for modelling needs, wants, skills, trust, power and awareness between people, and the case for an intelligence that helps them reach shared goals. Working paper v0.4." />
+<meta name="description" content="A framework for modelling needs, wants, skills, trust, power and awareness between people, and the case for an intelligence that helps them reach shared goals. Working paper v0.5." />
 <link rel="canonical" href="https://ogi.space/whitepaper" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="article" />
@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -23,20 +23,20 @@
 
 <style>
 :root {
-  --bg: #0a0a0b;
-  --bg-soft: #131314;
-  --ink: #ece8da;
-  --ink-soft: #b8b3a3;
-  --ink-mute: #6e6a5e;
+  --bg: #05060A;
+  --bg-soft: #0E1119;
+  --ink: #EFE7D5;
+  --ink-soft: #C4BEB2;
+  --ink-mute: #989286;
   --rule: rgba(236, 232, 218, 0.12);
   --rule-strong: rgba(236, 232, 218, 0.25);
-  --lime: #d4ff3d;
-  --lime-soft: rgba(212, 255, 61, 0.15);
-  --terra: #ff6b47;
-  --terra-soft: rgba(255, 107, 71, 0.12);
-  --pos: #d4ff3d;
-  --neg: #ff6b47;
-  --neu: #6e6a5e;
+  --lime: #B8EBD0;
+  --lime-soft: rgba(184, 235, 208, 0.15);
+  --terra: #FF6F47;
+  --terra-soft: rgba(255, 111, 71, 0.12);
+  --pos: #B8EBD0;
+  --neg: #FF6F47;
+  --neu: #989286;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,15 +46,15 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'Geist', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.7;
   font-feature-settings: "ss01", "ss02", "cv11";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background-image:
-    radial-gradient(1200px 600px at 90% -10%, rgba(212, 255, 61, 0.04), transparent 60%),
-    radial-gradient(800px 500px at -10% 110%, rgba(255, 107, 71, 0.04), transparent 60%);
+    radial-gradient(1200px 600px at 90% -10%, rgba(184, 235, 208, 0.04), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(255, 111, 71, 0.04), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -87,7 +87,7 @@ header.hero {
 .meta {
   display: flex;
   justify-content: space-between;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -100,7 +100,7 @@ header.hero {
 }
 
 .eyebrow {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -109,7 +109,7 @@ header.hero {
 }
 
 h1.title {
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 300;
   font-size: clamp(40px, 7vw, 64px);
   line-height: 1.02;
@@ -126,7 +126,7 @@ h1.title em {
 }
 
 .subtitle {
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 300;
   font-style: italic;
   font-size: 22px;
@@ -137,7 +137,7 @@ h1.title em {
 }
 
 .byline {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 12px;
   color: var(--ink-mute);
   letter-spacing: 0.05em;
@@ -150,7 +150,7 @@ h1.title em {
   border-left: 2px solid var(--lime);
   padding: 4px 0 4px 20px;
   margin: 56px 0;
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 350;
   font-size: 17px;
   line-height: 1.65;
@@ -160,7 +160,7 @@ h1.title em {
 .abstract::before {
   content: "Abstract";
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -178,7 +178,7 @@ h1.title em {
 }
 
 .toc-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -188,7 +188,7 @@ h1.title em {
 
 .toc ol {
   list-style: none;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 13px;
 }
 
@@ -218,7 +218,7 @@ h1.title em {
 
 /* ── HEADINGS ──────────────────────────────── */
 h2 {
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
   font-size: 32px;
   letter-spacing: -0.015em;
@@ -227,7 +227,7 @@ h2 {
 }
 
 h2 .section-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 12px;
   font-weight: 500;
   color: var(--lime);
@@ -239,7 +239,7 @@ h2 .section-num {
 }
 
 h3 {
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 500;
   font-style: italic;
   font-size: 22px;
@@ -260,7 +260,7 @@ p em { color: var(--ink); font-style: italic; }
 .lead {
   font-size: 18px;
   color: var(--ink);
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 350;
   line-height: 1.55;
 }
@@ -272,7 +272,7 @@ a.inline-link {
 }
 
 code, .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 0.9em;
   color: var(--ink);
 }
@@ -281,14 +281,14 @@ code, .mono {
 .postulate {
   margin: 32px 0;
   padding: 24px 28px;
-  background: rgba(212, 255, 61, 0.035);
+  background: rgba(184, 235, 208, 0.035);
   border: 1px solid var(--rule);
   border-left: 2px solid var(--lime);
   position: relative;
 }
 
 .postulate-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -312,7 +312,7 @@ code, .mono {
 .note::before {
   content: "Note";
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -325,13 +325,13 @@ code, .mono {
 .case {
   margin: 28px 0;
   padding: 24px 28px;
-  background: rgba(255, 107, 71, 0.025);
+  background: rgba(255, 111, 71, 0.025);
   border: 1px solid var(--rule);
   border-left: 2px solid var(--terra);
 }
 
 .case-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -357,7 +357,7 @@ code, .mono {
 table.state-matrix {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 11px;
 }
 
@@ -392,7 +392,7 @@ table.state-matrix tr.total td {
 }
 
 .matrix-caption {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.15em;
   margin-bottom: 8px;
@@ -418,15 +418,15 @@ table.state-matrix tr.total td {
 
 .claim-label {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.2em;
   color: var(--terra);
-  background: rgba(255, 107, 71, 0.08);
+  background: rgba(255, 111, 71, 0.08);
   padding: 4px 10px;
   margin-bottom: 8px;
   font-weight: 600;
-  border: 1px solid rgba(255, 107, 71, 0.25);
+  border: 1px solid rgba(255, 111, 71, 0.25);
 }
 
 .falsify li p { color: var(--ink); margin: 0; }
@@ -449,7 +449,7 @@ table.loka-table td {
 }
 
 table.loka-table th {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.15em;
   color: var(--ink-mute);
@@ -459,14 +459,14 @@ table.loka-table th {
 }
 
 table.loka-table td.rank {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   color: var(--ink-mute);
   width: 36px;
   text-align: center;
 }
 
 table.loka-table td.sanskrit {
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   color: var(--ink-soft);
   font-weight: 400;
@@ -474,7 +474,7 @@ table.loka-table td.sanskrit {
 }
 
 table.loka-table td.keyword {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-weight: 500;
   color: var(--ink);
   width: 140px;
@@ -493,7 +493,7 @@ table.loka-table tr.horizon-row {
 table.loka-table tr.horizon-row td {
   padding: 4px 10px;
   border-bottom: 1px dashed var(--rule-strong);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 9px;
   letter-spacing: 0.25em;
   color: var(--ink-mute);
@@ -517,7 +517,7 @@ table.axis-table td {
 }
 
 table.axis-table th {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   letter-spacing: 0.15em;
   color: var(--ink-mute);
@@ -527,7 +527,7 @@ table.axis-table th {
 }
 
 table.axis-table td.j {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   color: var(--lime);
   width: 28px;
   font-weight: 600;
@@ -540,7 +540,7 @@ table.axis-table td.neg-pole {
 }
 
 table.axis-table td.axis-name {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.18em;
   color: var(--ink-mute);
@@ -555,14 +555,14 @@ table.axis-table td.pos-pole {
 }
 
 table.axis-table .pole-keyword {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-weight: 600;
   display: block;
   font-size: 14px;
 }
 
 table.axis-table .pole-sanskrit {
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   font-size: 11px;
   color: var(--ink-mute);
@@ -574,7 +574,7 @@ table.axis-table td.neg-pole .pole-keyword { color: var(--terra); }
 table.axis-table td.pos-pole .pole-keyword { color: var(--lime); }
 
 table.axis-table td.weight {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 10px;
   color: var(--ink-mute);
   width: 10%;
@@ -591,7 +591,7 @@ figure {
 figure svg { width: 100%; height: auto; display: block; }
 
 figcaption {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 11px;
   letter-spacing: 0.05em;
   color: var(--ink-mute);
@@ -624,7 +624,7 @@ figcaption .fig-num {
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 11px;
   color: var(--ink-mute);
 }
@@ -641,7 +641,7 @@ figcaption .fig-num {
   counter-reset: ref;
   font-size: 13.5px;
   color: var(--ink-soft);
-  font-family: 'Fraunces', serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 350;
 }
 
@@ -657,7 +657,7 @@ figcaption .fig-num {
   content: "[" counter(ref) "]";
   position: absolute;
   left: 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 11px;
   color: var(--lime);
   top: 12px;
@@ -670,7 +670,7 @@ footer {
   border-top: 1px solid var(--rule-strong);
   display: flex;
   justify-content: space-between;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -681,7 +681,7 @@ footer .lime { color: var(--lime); }
 
 /* ── SVG STYLES ────────────────────────────── */
 svg text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Geist', sans-serif;
   fill: var(--ink);
 }
 
@@ -719,6 +719,68 @@ svg .accent { fill: var(--lime); }
 /* selection */
 ::selection { background: var(--lime); color: var(--bg); }
 
+/* ── v0.5: reading size, contents rail, print ── */
+body { font-size: 17px; background-image: none; }
+body::before { display: none; }
+.page { max-width: 800px; padding-top: 20px; }
+header.hero { border: 0; padding: 32px 0 0; }
+h1.title { font-size: clamp(52px, 8vw, 92px); line-height: .96; font-weight: 400; }
+h1.title em { color: inherit; font-style: normal; }
+.subtitle { font: 400 20px/1.5 'Geist', sans-serif; }
+h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.02em; scroll-margin-top: 24px; }
+h2 .section-num { display: none; }
+h3 { font: 500 21px/1.35 'Geist', sans-serif; scroll-margin-top: 24px; }
+.eyebrow { display: none; }
+.meta, .byline, .toc-label, .toc ol, .postulate-label, .case-label, .claim-label, .matrix-caption, figcaption, footer, .note::before, .abstract::before, table.axis-table th, table.axis-table td.axis-name, table.state-matrix th { font-family: 'Geist', sans-serif; text-transform: none; letter-spacing: 0; font-size: 15px; }
+.meta a { color: var(--ink); }
+.abstract, .lead, .refs ol { font-family: 'Geist', sans-serif; font-weight: 400; }
+.abstract { font-size: 18px; color: var(--ink); }
+.refs ol { font-size: 16px; }
+.refs li::before, .equation .eq-num { font-size: 14px; }
+.note { font-size: 16px; }
+figcaption { line-height: 1.55; color: var(--ink-soft); }
+figcaption .fig-num { letter-spacing: 0; }
+.postulate, .case { border: 0; border-radius: 14px; background: var(--bg-soft); }
+figure, .equation { border-radius: 14px; }
+table.state-matrix { font-family: 'Geist', sans-serif; font-size: 15px; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; }
+.plain { list-style: none; margin: 18px 0 24px; }
+.plain li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
+.plain strong { color: var(--ink); font-weight: 500; }
+.cite { padding: 20px 24px; overflow-x: auto; border-radius: 14px; background: var(--bg-soft); color: var(--ink-soft); font: 14px/1.6 ui-monospace, Menlo, monospace; }
+.toc li { border: 0; padding: 5px 0; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+@media (min-width: 1320px) {
+  .toc { position: fixed; top: 32px; left: max(28px, calc(50vw - 690px)); width: 230px; margin: 0; padding: 0; border: 0; }
+  .toc a { color: var(--ink-mute); gap: 10px; }
+  .toc a[aria-current] { color: var(--ink); }
+}
+@media (max-width: 640px) {
+  .page { padding-top: 14px; }
+  h2 { font-size: 36px; }
+  .postulate, .case { padding: 20px; }
+  figure svg { min-width: 520px; }
+  figure { overflow-x: auto; }
+  .state-matrix { display: block; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { --bg: #fff; --bg-soft: #f6f6f4; --ink: #111; --ink-soft: #2b2b2b; --ink-mute: #5c5c5c; --rule: #d9d9d9; --rule-strong: #aaa; --lime: #1d7350; --terra: #b8401b; --pos: #1d7350; --neg: #b8401b; --neu: #777; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 10pt; line-height: 1.45; }
+  .page { max-width: none; padding: 0; }
+  .site-links, .meta a { display: none; }
+  h1.title { font-size: 44pt; } h2 { font-size: 24pt; margin-top: 32pt; } h3 { font-size: 13pt; }
+  h2, h3 { break-after: avoid; }
+  figure, .equation, table, .cite, .matrix-grid { break-inside: avoid; }
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  figure { padding: 12px 18px; margin: 16px 0; } figure svg { width: 78%; margin: 0 auto; }
+  .equation { padding: 6px 14px; margin: 12px 0; background: none; border: 0; }
+  p { margin-bottom: 10px; } .case, .postulate { padding: 14px 18px; margin: 14px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .toc, .abstract { margin: 24px 0; } .toc { padding: 12px 0; break-inside: avoid; } .toc li { padding: 2px 0; }
+  .meta, .byline, .toc ol, .toc-label, figcaption, table.state-matrix, .refs ol, .postulate-label, .case-label { font-size: 9.5pt; }
+  .abstract { font-size: 11pt; }
+}
 </style>
 </head>
 <body>
@@ -733,8 +795,8 @@ svg .accent { fill: var(--lime); }
 <!-- ─────────────────────── HEADER ────────────────────── -->
 <header class="hero">
   <div class="meta">
-    <span>Working Paper · v0.4</span>
-    <span class="tag">⟶ OGI / 001</span>
+    <span>Working paper v0.5</span>
+    <a href="/ogi-working-paper-v0.5.pdf">Download as PDF</a>
   </div>
 
   <div class="eyebrow">Toward an Orthogonal General Intelligence</div>
@@ -744,30 +806,31 @@ svg .accent { fill: var(--lime); }
   <p class="subtitle">A framework for modeling agent dynamics, value entropy and trust topology in a simulated reality — and the case for an orthogonal navigation intelligence built on top of it.</p>
 
   <div class="byline">
-    <div>Author &nbsp;·&nbsp; <span>Shashank Sahu (Sid Degen)</span></div>
-    <div>Draft &nbsp;·&nbsp; <span id="date">Apr 28, 2026</span></div>
+    <div>Author: <span>Shashank Sahu (Sid Degen)</span></div>
+    <div>Draft: <span id="date">Dec 22, 2026 (first draft Apr 28, 2026)</span></div>
   </div>
 </header>
 
 <!-- ─────────────────────── ABSTRACT ────────────────────── -->
 <div class="abstract">
-We proceed from the hypothesis that perceived reality is a simulation, and that within it the dominant medium of exchange is not money but <em>trust</em> between agents. We formalize a substrate of $N$ interacting agents over a signed directed graph of affinity, equip each agent with a state vector of needs, wants and skills, and state two postulates governing how value compounds and how imagination crosses into reality. From these we derive a manifestation probability $P^{\ast}$ that depends on how closely an agent population approaches the Nash equilibrium of its own desires. We argue that two latent variables — <em>power</em> and <em>awareness</em> — determine which agents can be aligned and at what cost, and we close by introducing <strong>Orthogonal General Intelligence (OGI)</strong>: a system whose function is not to outperform the simulation but to <em>navigate</em> it by prompt-engineering its agents toward shared, higher-probability realities.
+We take the hypothesis that perceived reality is a simulation as a working model, and ask how its inhabitants might navigate it. We describe a world of $N$ agents joined by a signed, directed graph of affinity, give each agent a state of needs, wants and skills, and state two postulates: value compounds through trust, and a shared goal can be reached through a network that still contains conflict. From these we build a readiness score $P^{\ast}$ that measures how close a group is to the state its goal requires, and show how to find the few conversations that raise it most. We then introduce <strong>Orthogonal General Intelligence (OGI)</strong>, a system that helps agents navigate toward shared goals rather than outperform them. We state in advance what would refute each claim. A first test on 46,832 ratings from two public trust networks supports one claim, that harm outweighs help, and does not support another, that power protects trust.
 </div>
 
 <!-- ─────────────────────── TOC ────────────────────── -->
 <nav class="toc">
   <div class="toc-label">Contents</div>
   <ol>
-    <li><a href="#s1"><span class="num">01</span> Introduction · The simulation as a workable hypothesis</a></li>
-    <li><a href="#s2"><span class="num">02</span> The Agent Substrate · A signed affinity graph</a></li>
-    <li><a href="#s3"><span class="num">03</span> Agent State · Needs, Wants, Skills</a></li>
+    <li><a href="#s1"><span class="num">01</span> Introduction</a></li>
+    <li><a href="#s2"><span class="num">02</span> The Agent Substrate</a></li>
+    <li><a href="#s3"><span class="num">03</span> The Agent State Vector</a></li>
     <li><a href="#s4"><span class="num">04</span> Two Postulates of Manifestation</a></li>
     <li><a href="#s5"><span class="num">05</span> The Manifestation Equation</a></li>
-    <li><a href="#s6"><span class="num">06</span> Trust &amp; Power · The Hidden Topology</a></li>
-    <li><a href="#s7"><span class="num">07</span> Awareness · The Navigation Coordinate</a></li>
+    <li><a href="#s6"><span class="num">06</span> Trust and Power</a></li>
+    <li><a href="#s7"><span class="num">07</span> Awareness</a></li>
     <li><a href="#s8"><span class="num">08</span> Orthogonal General Intelligence</a></li>
-    <li><a href="#s9"><span class="num">09</span> Falsifiability &amp; Experimental Roadmap</a></li>
+    <li><a href="#s9"><span class="num">09</span> Falsifiability and First Evidence</a></li>
     <li><a href="#s10"><span class="num">10</span> References</a></li>
+    <li><a href="#changes"><span class="num">11</span> Changes since v0.4</a></li>
   </ol>
 </nav>
 
@@ -785,20 +848,26 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; margin: 18px 0 24px;">
     <li style="padding:10px 0 10px 36px; position:relative; color:var(--ink);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lime);">→ 01</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;font-size:11px;color:var(--lime);">→ 01</span>
       Consolidate empirical learnings about the structure of the simulation from lived and observed agent behavior.
     </li>
     <li style="padding:10px 0 10px 36px; position:relative; color:var(--ink);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lime);">→ 02</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;font-size:11px;color:var(--lime);">→ 02</span>
       Formalize a minimum-viable model of agent interaction, value creation and reality manifestation within it.
     </li>
     <li style="padding:10px 0 10px 36px; position:relative; color:var(--ink);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lime);">→ 03</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;font-size:11px;color:var(--lime);">→ 03</span>
       Introduce the Orthogonal General Intelligence (OGI) program — a navigation layer designed to operate <em>on</em> the simulation rather than within it.
     </li>
   </ol>
 
-  <p>The remainder of the paper assumes the reader is willing to suspend ontological commitment for the duration of the argument. We will return to questions of evidence and falsifiability in §9.</p>
+  <p>The simulation is a frame, not a premise. Nothing in §§2–9 depends on it being true: each claim is about how people coordinate, and each could fail in a world that is not simulated. A reader who rejects the frame can still test the model.</p>
+
+  <h3>1.1 What this builds on</h3>
+
+  <p>Signed networks have been studied since Heider [11] and Cartwright and Harary [12], whose theory of <em>structural balance</em> says that a loop of relationships is stable only when the product of its signs is positive. Leskovec and colleagues tested that theory on large online networks and found that it holds only in part once relationships have a direction [13]. Postulate 2 (§4) disagrees with balance theory, and §9 turns the disagreement into an experiment.</p>
+
+  <p>Two further strands matter. Work on negativity finds that bad events weigh more than good ones [14] and that trust is easier to destroy than to build [15], which is the basis for our multiplier $\gamma$. Emerson defined power as the other side of dependence [16], a sharper definition than ours, and one we expect to adopt. What we add is the join: one state per person, one score for the group, and a rule for choosing whom to talk to first.</p>
 </section>
 
 <!-- ═══════════════════════ §2 ════════════════════════ -->
@@ -916,15 +985,15 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; margin: 24px 0;">
     <li style="padding:14px 0 14px 56px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:14px;letter-spacing:0.1em;">N</span>
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:14px;letter-spacing:0.1em;">N</span>
       <strong>Needs</strong> — the stuff required for the agent to function. Typically translates to monetary resources, because money is the cheapest substrate for satisfying basic needs at scale.
     </li>
     <li style="padding:14px 0 14px 56px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:14px;letter-spacing:0.1em;">W</span>
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:14px;letter-spacing:0.1em;">W</span>
       <strong>Wants</strong> — the agent's aspirations. Things like traveling the world, working remotely, raising a stable family. Wants are <em>longer-horizon</em> than needs and are not strictly fungible.
     </li>
     <li style="padding:14px 0 14px 56px; position:relative;">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:14px;letter-spacing:0.1em;">S</span>
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:14px;letter-spacing:0.1em;">S</span>
       <strong>Skills</strong> — the specialty the agent possesses. Skills may be preexisting or acquired through experience, interest, or time invested.
     </li>
   </ol>
@@ -948,14 +1017,14 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
       <g>
         <circle cx="150" cy="90" r="26" fill="var(--bg-soft)" stroke="var(--lime)" stroke-width="1.5"/>
         <text x="150" y="95" text-anchor="middle" class="accent" style="font-size:18px;font-weight:600">N</text>
-        <text x="150" y="50" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.1em">NEEDS</text>
-        <text x="150" y="65" text-anchor="middle" class="annot" style="font-size:10px;">stuff to function</text>
+        <text x="150" y="36" text-anchor="middle" class="annot" style="font-size:14px">Needs</text>
+        <text x="150" y="54" text-anchor="middle" class="annot" style="font-size:12px;">stuff to function</text>
       </g>
       <g>
         <circle cx="450" cy="90" r="26" fill="var(--bg-soft)" stroke="var(--lime)" stroke-width="1.5"/>
         <text x="450" y="95" text-anchor="middle" class="accent" style="font-size:18px;font-weight:600">W</text>
-        <text x="450" y="50" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.1em">WANTS</text>
-        <text x="450" y="65" text-anchor="middle" class="annot" style="font-size:10px;">aspirations</text>
+        <text x="450" y="36" text-anchor="middle" class="annot" style="font-size:14px">Wants</text>
+        <text x="450" y="54" text-anchor="middle" class="annot" style="font-size:12px;">aspirations</text>
       </g>
       <g>
         <circle cx="300" cy="270" r="26" fill="var(--bg-soft)" stroke="var(--lime)" stroke-width="1.5"/>
@@ -1066,10 +1135,10 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
       <!-- a2 <-> a3 friction edge -->
       <path d="M 157 105 L 443 105" stroke="var(--terra)" stroke-width="1" stroke-dasharray="3 4" fill="none"/>
-      <text x="300" y="98" text-anchor="middle" class="edge-label" fill="var(--terra)" style="font-size:10px">φ(a₂,a₃) &lt; 0</text>
+      <text x="228" y="98" text-anchor="middle" class="edge-label" style="font-size:12px">φ(a₂,a₃) &lt; 0</text>
 
     </svg>
-    <figcaption><span class="fig-num">FIG. 3</span>The Project Helix team and each agent's current orientation toward the imagined reality. Five agents are positively aligned (lime, $a_1, a_2, a_4, a_5, a_7$); one is actively negative ($a_6$, GTM, who reads Helix as a cannibalization risk); one is ambivalent ($a_3$, VP Engineering, whose stance is mediated through unresolved friction with $a_2$, shown as the dashed terracotta edge across the top).</figcaption>
+    <figcaption><span class="fig-num">FIG. 3</span>The Project Helix team and each agent's current orientation toward the imagined reality. Five agents are positively aligned (green, $a_1, a_2, a_4, a_5, a_7$); one is actively negative ($a_6$, GTM, who reads Helix as a cannibalization risk); one is ambivalent ($a_3$, VP Engineering, whose stance is mediated through unresolved friction with $a_2$, shown as the dashed orange edge across the top).</figcaption>
   </figure>
 
   <div class="case">
@@ -1109,6 +1178,15 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
     </div>
   </div>
 
+  <p>"Net positive" needs a definition, because §4.1 argues that a negative interaction weighs more than a positive one. For a loop $\ell$ whose edges carry trust $T_e$ (§6.1), we define its net value as:</p>
+
+  <div class="equation">
+    $$ \Lambda(\ell) \;=\; \sum_{e \in \ell,\; \varphi_e = +} T_e \;-\; \gamma \sum_{e \in \ell,\; \varphi_e = -} T_e $$
+    <span class="eq-num">(4a)</span>
+  </div>
+
+  <p>The loop closes when $\Lambda(\ell) > 0$. With equal trust on every edge, a loop of $k$ edges that contains one negative edge closes only if $k - 1 > \gamma$. So a feud is fatal in a triangle once $\gamma \geq 2$, but a longer loop can carry it. Structural balance [12] predicts otherwise: one negative edge unbalances a loop of <em>any</em> length. That difference can be tested (§9.2, EXP-01).</p>
+
   <!-- FIGURE 3: VALUE LOOP -->
   <figure>
     <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Value compounding loop">
@@ -1143,34 +1221,31 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
       <!-- Postulate 2 panel -->
       <text x="320" y="30" class="annot" style="font-size:11px;letter-spacing:0.15em;fill:var(--terra)">POSTULATE 2 · NET-LOOP CLOSURE</text>
       <g transform="translate(320, 50)">
-        <!-- 3 nodes in triangle, one negative edge, but net positive loop -->
-        <circle cx="40" cy="60" r="18" class="node"/>
-        <text x="40" y="64" text-anchor="middle" class="node-label" style="font-size:10px">a₁</text>
-
-        <circle cx="220" cy="60" r="18" class="node"/>
-        <text x="220" y="64" text-anchor="middle" class="node-label" style="font-size:10px">a₂</text>
-
-        <circle cx="130" cy="170" r="18" class="node"/>
-        <text x="130" y="174" text-anchor="middle" class="node-label" style="font-size:10px">a₃</text>
-
-        <path class="edge-pos" d="M 58 60 L 202 60" marker-end="url(#arrow-pos)"/>
-        <text x="130" y="50" text-anchor="middle" class="edge-label" fill="var(--pos)">+</text>
-
-        <path class="edge-neg" d="M 215 78 L 145 158" marker-end="url(#arrow-neg)"/>
-        <text x="195" y="125" text-anchor="middle" class="edge-label" fill="var(--neg)">−</text>
-
-        <path class="edge-pos" d="M 115 158 L 50 78" marker-end="url(#arrow-pos)"/>
-        <text x="65" y="125" text-anchor="middle" class="edge-label" fill="var(--pos)">+</text>
-
-        <text x="130" y="220" text-anchor="middle" class="annot" style="font-size:10px">net loop &gt; 0  ⇒  P* increases</text>
+        <!-- five agents, one feud, loop still closes -->
+        <path class="edge-pos" d="M 145 46 L 191 79"/>
+        <text x="176" y="55" text-anchor="middle" class="edge-label">+</text>
+        <path class="edge-neg" d="M 200 107 L 183 163"/>
+        <text x="205" y="143" text-anchor="middle" class="edge-label">−</text>
+        <path class="edge-pos" d="M 159 180 L 101 180"/>
+        <text x="130" y="198" text-anchor="middle" class="edge-label">+</text>
+        <path class="edge-pos" d="M 77 163 L 60 107"/>
+        <text x="55" y="143" text-anchor="middle" class="edge-label">+</text>
+        <path class="edge-pos" d="M 69 79 L 115 46"/>
+        <text x="84" y="55" text-anchor="middle" class="edge-label">+</text>
+        <circle cx="130" cy="35" r="18" class="node"/><text x="130" y="39" text-anchor="middle" class="node-label" style="font-size:11px">a₁</text>
+        <circle cx="206" cy="90" r="18" class="node"/><text x="206" y="94" text-anchor="middle" class="node-label" style="font-size:11px">a₂</text>
+        <circle cx="177" cy="180" r="18" class="node"/><text x="177" y="184" text-anchor="middle" class="node-label" style="font-size:11px">a₃</text>
+        <circle cx="83" cy="180" r="18" class="node"/><text x="83" y="184" text-anchor="middle" class="node-label" style="font-size:11px">a₄</text>
+        <circle cx="54" cy="90" r="18" class="node"/><text x="54" y="94" text-anchor="middle" class="node-label" style="font-size:11px">a₅</text>
+        <text x="130" y="220" text-anchor="middle" class="annot" style="font-size:10px">closes while γ &lt; 4</text>
       </g>
     </svg>
-    <figcaption><span class="fig-num">FIG. 4</span>Left: value $V$ emitted between two agents compounds in the value-entropy field and returns as $V^{\ast} = \alpha V$. Right: even when one pairwise edge is negative, a closed loop whose <em>net</em> sign is positive raises the manifestation probability of the imagination it serves.</figcaption>
+    <figcaption><span class="fig-num">FIG. 4</span>Left: value $V$ emitted between two agents compounds in the value-entropy field and returns as $V^{\ast} = \alpha V$. Right: a loop of five agents with one feud. Four positive edges outweigh one negative edge as long as $\gamma < 4$, so the loop closes by equation (4a). Structural balance theory calls the same loop unstable.</figcaption>
   </figure>
 
   <p>The two postulates have very different uses in practice. Postulate 1 tells us that positive value, once seeded into a sufficiently connected agent population, does not stay where it is put — it returns, scaled by $\alpha$, which is itself a function of <em>where</em> and <em>when</em>. Postulate 2 tells us that we do not need every pairwise relationship to be positive in order for a collective imagination to manifest; we need the <em>loop</em> to close positive.</p>
 
-  <p>This is consistent with empirical observations from large coordination efforts — startups, social movements, scientific collaborations — where the internal graph of relationships is rarely monochromatic, but the net direction is what determines outcomes.</p>
+  <p>Our impression is that large efforts such as startups, social movements and scientific collaborations rarely contain only good relationships, and still finish. That is a motivation for the postulate, not evidence for it. EXP-01 is the test.</p>
 
   <h3>4.1 The compounding coefficient α</h3>
 
@@ -1194,19 +1269,19 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ul style="list-style:none; padding-left:0; margin: 14px 0 22px;">
     <li style="padding:6px 0 6px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:9px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:9px;">▸</span>
       <span class="mono">α<sub>max</sub></span> &nbsp;∈ (1, ∞) is the universal ceiling. We adopt $\alpha_{\max} = e$ as a baseline on the heuristic that value-entropy follows logarithmic compounding; alternative ceilings are admissible without changing the structural claim.
     </li>
     <li style="padding:6px 0 6px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:9px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:9px;">▸</span>
       <span class="mono">ρ<sub>+</sub>(x), ρ<sub>−</sub>(x)</span> &nbsp;are the densities of positive and negative edges in the relational neighborhood of $\mathbf{x}$.
     </li>
     <li style="padding:6px 0 6px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:9px;">▸</span>
-      <span class="mono">γ</span> &nbsp;&gt; 1 is the <em>negativity multiplier</em> — a single betrayal cancels more than one positive interaction. Empirical work on negative-event asymmetry in human trust networks suggests $\gamma \in [3, 5]$.
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:9px;">▸</span>
+      <span class="mono">γ</span> &nbsp;&gt; 1 is the <em>negativity multiplier</em> — a single betrayal cancels more than one positive interaction. Research on negativity supports the direction [14, 15], not a value. Our first estimates are 2.0 and 3.6 in two trust networks (§9.3), so we work with $\gamma$ between 2 and 4. Version 0.4 assumed 3 to 5.
     </li>
     <li style="padding:6px 0 6px 28px; position:relative;">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:9px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:9px;">▸</span>
       <span class="mono">β</span> &nbsp;controls the sharpness of the network's response to edge quality, and $\sigma$ is the sigmoid.
     </li>
   </ul>
@@ -1224,19 +1299,19 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; margin: 14px 0 22px;">
     <li style="padding:8px 0 8px 36px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:9px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.1em;">i.</span>
+      <span style="position:absolute;left:0;top:9px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.1em;">i.</span>
       $\alpha(\mathbf{x}, t{=}0) = 0$. Value does not compound instantaneously; the startup transient is a real empirical claim.
     </li>
     <li style="padding:8px 0 8px 36px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:9px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.1em;">ii.</span>
+      <span style="position:absolute;left:0;top:9px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.1em;">ii.</span>
       $\alpha(\mathbf{x}, t \to \infty) \to \alpha_\infty(\mathbf{x}) \leq \alpha_{\max}$. Bounded ceiling. No unbounded returns.
     </li>
     <li style="padding:8px 0 8px 36px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:9px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.1em;">iii.</span>
-      When $\gamma \rho_- \gg \rho_+$, $\alpha_\infty \to 0$. Value does not return through trust deficits. This names the failure mode of Postulate 1 explicitly, which is what gives the postulate its scientific shape.
+      <span style="position:absolute;left:0;top:9px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.1em;">iii.</span>
+      When $\gamma \rho_- \gg \rho_+$, $\alpha_\infty \to 0$. For large $\beta$, value does not return through trust deficits. An isolated agent is a special case: equation (6) alone would give it half the ceiling, but it has no positive path to the source, so $d_+ = \infty$ and equation (7) sets its return to zero. This names the failure mode of Postulate 1 explicitly, which is what gives the postulate its scientific shape.
     </li>
     <li style="padding:8px 0 8px 36px; position:relative;">
-      <span style="position:absolute;left:0;top:9px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.1em;">iv.</span>
+      <span style="position:absolute;left:0;top:9px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.1em;">iv.</span>
       Propagation delay scales with <em>relational</em> distance — not Euclidean distance — which is the right primitive for a topology defined by trust rather than space.
     </li>
   </ol>
@@ -1264,24 +1339,44 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ul style="list-style:none; padding-left:0; margin: 18px 0 24px;">
     <li style="padding:8px 0 8px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:11px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:11px;">▸</span>
       <span class="mono">N, W</span> &nbsp;— the needs and wants <em>currently being met</em> for the agent population.
     </li>
     <li style="padding:8px 0 8px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:11px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:11px;">▸</span>
       <span class="mono">S</span> &nbsp;— the skills the agents <em>currently possess</em>.
     </li>
     <li style="padding:8px 0 8px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:11px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:11px;">▸</span>
       <span class="mono">N*, W*</span> &nbsp;— the Nash-equilibrium needs and wants for the target reality.
     </li>
     <li style="padding:8px 0 8px 28px; position:relative;">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:11px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:11px;">▸</span>
       <span class="mono">S*</span> &nbsp;— the skill set required for the imagination to be brought into reality.
     </li>
   </ul>
 
   <p>The ratio is interpretable. $P^{\ast} \to 1$ as the agent population's <em>current</em> state vector approaches the equilibrium state required by the imagined reality. $P^{\ast} \ll 1$ when the gap between $(N, W, S)$ and $(N^{\ast}, W^{\ast}, S^{\ast})$ is wide — i.e., when the agents are not currently being served, or do not yet possess the required capability, for the target reality to stabilize.</p>
+
+  <p>Two clarifications keep the equation honest. First, a surplus must not hide a gap: one agent above target cannot make up for another below it. We therefore count each agent's contribution only up to their own target, which keeps $0 \leq P^{\ast} \leq 1$, with $P^{\ast} = 1$ only when every agent has reached it.</p>
+
+  <p>Second, $P^{\ast}$ is a <em>readiness score</em>, not yet a probability. A score of 0.47 does not mean a 47% chance. Turning it into one needs outcomes, through a calibration such as</p>
+
+  <div class="equation">
+    $$ \Pr(\text{success}) \;=\; \sigma\!\left(a + b\,P^{\ast}\right) $$
+    <span class="eq-num">(8a)</span>
+  </div>
+
+  <p>with $a$ and $b$ fitted to efforts that finished and efforts that did not (EXP-05). If $b$ is not positive on data the fit has not seen, the equation is wrong. We keep the name "manifestation probability" for what $P^{\ast}$ is meant to become.</p>
+
+  <p>The word <em>equilibrium</em> also carries a condition. The target state $(N^{\ast}, W^{\ast}, S^{\ast})$ is a Nash equilibrium [6] only if no agent would do better by leaving while the others stay:</p>
+
+  <div class="equation">
+    $$ u_i(\text{stay} \mid \text{others stay}) \;\geq\; u_i(\text{leave} \mid \text{others stay}) \qquad \text{for every } a_i $$
+    <span class="eq-num">(8b)</span>
+  </div>
+
+  <p>This is why wants matter as much as skills. A plan that works on paper but leaves one necessary person better off elsewhere is not an equilibrium, whatever its score.</p>
 
   <!-- FIGURE 4: Manifestation matrix -->
   <figure>
@@ -1296,7 +1391,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <text x="160" y="20" text-anchor="middle" class="annot">Sᵢ</text>
         <line x1="0" y1="28" x2="200" y2="28" stroke="var(--rule)" stroke-width="1"/>
         <!-- rows -->
-        <g style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:var(--ink-soft)">
+        <g style="font-family:'Geist',sans-serif;font-size:10px;fill:var(--ink-soft)">
           <text x="10" y="50">a₁</text><circle cx="40" cy="46" r="6" fill="var(--lime)" fill-opacity="0.8"/><circle cx="100" cy="46" r="6" fill="var(--lime)" fill-opacity="0.4"/><circle cx="160" cy="46" r="6" fill="var(--lime)" fill-opacity="0.7"/>
           <text x="10" y="78">a₂</text><circle cx="40" cy="74" r="6" fill="var(--lime)" fill-opacity="0.5"/><circle cx="100" cy="74" r="6" fill="var(--lime)" fill-opacity="0.6"/><circle cx="160" cy="74" r="6" fill="var(--lime)" fill-opacity="0.3"/>
           <text x="10" y="106">a₃</text><circle cx="40" cy="102" r="6" fill="var(--lime)" fill-opacity="0.7"/><circle cx="100" cy="102" r="6" fill="var(--lime)" fill-opacity="0.3"/><circle cx="160" cy="102" r="6" fill="var(--lime)" fill-opacity="0.5"/>
@@ -1306,7 +1401,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
       </g>
 
       <!-- division bar -->
-      <text x="300" y="150" text-anchor="middle" style="font-family:'Fraunces',serif;font-size:48px;fill:var(--lime);font-weight:300">÷</text>
+      <text x="300" y="150" text-anchor="middle" style="font-family:'Geist',sans-serif;font-size:48px;fill:var(--lime);font-weight:300">÷</text>
 
       <!-- target state matrix -->
       <text x="360" y="30" class="annot" style="font-size:11px;letter-spacing:0.15em;fill:var(--terra)">EQUILIBRIUM (denominator)</text>
@@ -1316,7 +1411,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <text x="100" y="20" text-anchor="middle" class="annot">Wᵢ*</text>
         <text x="160" y="20" text-anchor="middle" class="annot">Sᵢ*</text>
         <line x1="0" y1="28" x2="200" y2="28" stroke="var(--rule)" stroke-width="1"/>
-        <g style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:var(--ink-soft)">
+        <g style="font-family:'Geist',sans-serif;font-size:10px;fill:var(--ink-soft)">
           <text x="10" y="50">a₁</text><circle cx="40" cy="46" r="6" fill="var(--terra)" fill-opacity="0.9"/><circle cx="100" cy="46" r="6" fill="var(--terra)" fill-opacity="0.9"/><circle cx="160" cy="46" r="6" fill="var(--terra)" fill-opacity="0.9"/>
           <text x="10" y="78">a₂</text><circle cx="40" cy="74" r="6" fill="var(--terra)" fill-opacity="0.9"/><circle cx="100" cy="74" r="6" fill="var(--terra)" fill-opacity="0.9"/><circle cx="160" cy="74" r="6" fill="var(--terra)" fill-opacity="0.9"/>
           <text x="10" y="106">a₃</text><circle cx="40" cy="102" r="6" fill="var(--terra)" fill-opacity="0.9"/><circle cx="100" cy="102" r="6" fill="var(--terra)" fill-opacity="0.9"/><circle cx="160" cy="102" r="6" fill="var(--terra)" fill-opacity="0.9"/>
@@ -1327,7 +1422,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
       <!-- caption arrow -->
       <text x="300" y="270" text-anchor="middle" class="annot" style="font-size:11px">closing the gap between these two matrices is the navigation problem</text>
-      <text x="300" y="295" text-anchor="middle" class="accent" style="font-size:12px;font-family:'JetBrains Mono',monospace">⤷ P* → 1</text>
+      <text x="300" y="295" text-anchor="middle" class="accent" style="font-size:12px;font-family:'Geist',sans-serif">P* → 1</text>
     </svg>
     <figcaption><span class="fig-num">FIG. 5</span>Manifestation probability $P^{\ast}$ as a ratio of two state matrices over the agent population. The numerator captures the present state of needs, wants and skills; the denominator captures the Nash equilibrium required by the target reality. The OGI's task is to drive the ratio toward unity.</figcaption>
   </figure>
@@ -1336,11 +1431,11 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <div class="case">
     <div class="case-label">Worked Example · Computing P* for Project Helix</div>
-    <p>Applying Equation (8) to the Helix team requires writing down both the current state and the equilibrium target. Values are normalized to $[0, 1]$ — read as "fraction of this quantity currently realized for this agent." For didactic clarity we adopt the element-wise reading $P^{\ast} = \sum_i N_i W_i S_i \,/\, \sum_i N_i^{\ast} W_i^{\ast} S_i^{\ast}$, which is the cleanest scalar specialization of Equation (8).</p>
+    <p>Applying Equation (8) to the Helix team requires writing down both the current state and the equilibrium target. Values are normalized to $[0, 1]$ — read as "fraction of this quantity currently realized for this agent." For didactic clarity we adopt the element-wise reading $P^{\ast} = \sum_i N_i W_i S_i \,/\, \sum_i N_i^{\ast} W_i^{\ast} S_i^{\ast}$, which is the cleanest scalar specialization of Equation (8). Totals below are computed before rounding.</p>
 
     <div class="matrix-grid">
       <div>
-        <div class="matrix-caption" style="color:var(--lime)">⦿ Current state</div>
+        <div class="matrix-caption" style="color:var(--lime)">Current state</div>
         <table class="state-matrix">
           <thead>
             <tr><th></th><th>role</th><th>N</th><th>W</th><th>S</th><th>N·W·S</th></tr>
@@ -1359,7 +1454,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
       </div>
 
       <div>
-        <div class="matrix-caption" style="color:var(--terra)">⦿ Equilibrium (Helix ships)</div>
+        <div class="matrix-caption" style="color:var(--terra)">Equilibrium (Helix ships)</div>
         <table class="state-matrix">
           <thead>
             <tr><th></th><th>role</th><th>N*</th><th>W*</th><th>S*</th><th>N*·W*·S*</th></tr>
@@ -1372,7 +1467,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
             <tr><td>a₅</td><td>Designer</td><td>0.8</td><td>0.7</td><td>0.7</td><td class="terra-cell">0.39</td></tr>
             <tr><td>a₆</td><td>GTM</td><td>0.8</td><td>0.7</td><td>0.6</td><td class="terra-cell">0.34</td></tr>
             <tr><td>a₇</td><td>Investor</td><td>0.9</td><td>0.7</td><td>0.7</td><td class="terra-cell">0.44</td></tr>
-            <tr class="total"><td colspan="5">Σ N*·W*·S*</td><td class="terra-cell">3.49</td></tr>
+            <tr class="total"><td colspan="5">Σ N*·W*·S*</td><td class="terra-cell">3.48</td></tr>
           </tbody>
         </table>
       </div>
@@ -1380,22 +1475,51 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
     <p style="margin-top:18px;">The current manifestation probability is therefore:</p>
     <div class="equation" style="background:transparent;border:none;padding:8px 0;margin:8px 0;">
-      $$ P^{\ast}_{\mathrm{Helix}} \;=\; \frac{1.65}{3.49} \;\approx\; 0.47 $$
+      $$ P^{\ast}_{\mathrm{Helix}} \;=\; \frac{1.65}{3.48} \;\approx\; 0.47 $$
     </div>
-    <p>The team is at roughly the midpoint of the manifestation interval. Helix has a non-trivial chance of shipping but is far from a stable trajectory. The dominant deficits are concentrated in three cells of the current matrix: $a_2$'s low $W$ (CTO's craft-want unmet), $a_3$'s low $W$ and $N$ (VP Eng feels gatekept and under-resourced), and $a_6$'s low $W$ (GTM reads Helix as a threat to his motion). $a_1, a_4, a_5, a_7$ are already at or near their equilibrium values.</p>
-    <p>This three-cell deficit structure is the OGI's entry point. It tells us — without any further analysis — that the intervention surface is at most three agents wide. We will name those three prompts explicitly in §8.</p>
+    <p>The team is about halfway to the state Helix requires. The largest deficits sit with three people: $a_2$'s low $W$ (CTO's craft-want unmet), $a_3$'s low $W$ and $N$ (VP Eng feels gatekept and under-resourced), and $a_6$'s low $W$ (GTM reads Helix as a threat to his motion). The other four are not finished either: they stand at 49% to 66% of their own targets. But none of them opposes Helix, and none has a gap as large as $a_2$'s or $a_3$'s.</p>
+    <p>To choose whom to talk to, we ask how much $P^{\ast}$ would rise if one agent's needs and wants reached target and nothing else changed:</p>
+    <table class="state-matrix">
+      <thead><tr><th></th><th>role</th><th>now, share of target</th><th>gain in P*</th><th>stance on Helix</th></tr></thead>
+      <tbody>
+        <tr><td>a₃</td><td>VP Eng</td><td>0.16</td><td class="lime-cell">+0.105</td><td>undecided</td></tr>
+        <tr><td>a₂</td><td>CTO</td><td>0.50</td><td class="lime-cell">+0.093</td><td>for</td></tr>
+        <tr><td>a₄</td><td>HoP</td><td>0.56</td><td class="lime-cell">+0.055</td><td>for</td></tr>
+        <tr><td>a₇</td><td>Investor</td><td>0.49</td><td class="lime-cell">+0.047</td><td>for</td></tr>
+        <tr><td>a₆</td><td>GTM</td><td>0.36</td><td class="lime-cell">+0.046</td><td class="terra-cell">against</td></tr>
+        <tr><td>a₁</td><td>CEO</td><td>0.66</td><td class="lime-cell">+0.036</td><td>for</td></tr>
+        <tr><td>a₅</td><td>Designer</td><td>0.54</td><td class="lime-cell">+0.036</td><td>for</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px;">The score alone would pick $a_3$, $a_2$ and $a_4$. We pick $a_6$ over $a_4$ for a reason the score cannot see: $a_6$ is the only person <em>against</em> Helix, and has the power to stall it. So the rule has two steps. <strong>First, include anyone with power who opposes the goal. Then add the largest gains.</strong> The choice costs under 0.01 of $P^{\ast}$ compared with the best-scoring three.</p>
   </div>
 
-  <h3>5.2 How does an OGI act on this equation?</h3>
+  <h3 id="s5-robust">5.2 How much the answer depends on our choices</h3>
 
-  <p>The answer lies in <strong>prompt-engineering the agents themselves</strong>. If we can collect sufficient context on each agent — their actual $N_i, W_i, S_i$ — and then prompt them toward a broader reality (an imagination) in which at least some of their wants are being met, they become aligned toward the shared goal almost mechanically. The mechanism is not coercion but reframing: the better reality solves their wants in some way, even if not directly.</p>
+  <p>The inputs are judgements, and equation (8) is one way to combine them. We checked both. If every input could be off by up to 0.1 in either direction, $P^{\ast}$ for Helix falls between 0.41 and 0.54 in 95% of 20,000 random draws, so the score should be read to one digit. The advice is steadier than the score: $a_2$ and $a_3$ both stay in the top three in 99% of draws. Third place is not settled: $a_4$ takes it most often.</p>
+
+  <table class="state-matrix">
+    <thead><tr><th>way to combine</th><th>before</th><th>after §8.3</th><th>what it assumes</th></tr></thead>
+    <tbody>
+      <tr><td>Sum of N·W·S (used here)</td><td class="lime-cell">0.47</td><td class="lime-cell">0.70</td><td>strong people make up for weak ones</td></tr>
+      <tr><td>Equation (8) as written</td><td class="lime-cell">0.47</td><td class="lime-cell">0.69</td><td>skills are pooled across the group</td></tr>
+      <tr><td>Geometric mean</td><td class="lime-cell">0.43</td><td class="lime-cell">0.67</td><td>every person matters in proportion</td></tr>
+      <tr><td>Weakest person</td><td class="lime-cell">0.16</td><td class="lime-cell">0.49</td><td>one missing person stops everything</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:18px;">The last row deserves attention. In work where each step must succeed, the weakest link sets the result, as in Kremer's O-ring model of production [17]. Many launches look like that. Our additive form is the most forgiving of the four and may be the wrong one, so EXP-05 compares them directly.</p>
+
+  <h3>5.3 How does an OGI act on this equation?</h3>
+
+  <p>The answer lies in <strong>prompt-engineering the agents themselves</strong>. If we can collect sufficient context on each agent — their actual $N_i, W_i, S_i$ — and then prompt them toward a broader reality (an imagination) in which at least some of their wants are being met, they have a reason of their own to move toward the shared goal. The mechanism is not coercion but reframing: the better reality solves their wants in some way, even if not directly. A reframing only counts if it is true (§8.4).</p>
 
   <p>This is what the rest of the paper will operationalize. But before we can prompt anyone, we have to know <em>which</em> agents to prompt and in what order. That requires two more variables: trust and power.</p>
 </section>
 
 <!-- ═══════════════════════ §6 ════════════════════════ -->
 <section id="s6">
-  <h2><span class="section-num">§06</span>Trust &amp; Power · The Hidden Topology</h2>
+  <h2><span class="section-num">§06</span>Trust and Power</h2>
 
   <h3>6.1 Trust</h3>
 
@@ -1412,12 +1536,14 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <p>Agents occupy different states in the network in terms of <em>power</em>. An agent's power is, to first order, proportional to their contribution to the network — the value, attention, capability or coordination they can route. We do not formalize this further here; it suffices to note that power is unevenly distributed and partially observable.</p>
 
-  <p>The interaction between trust and power yields a critical empirical claim:</p>
+  <p>The interaction between trust and power suggests an empirical claim, which v0.4 treated as settled:</p>
 
   <div class="postulate">
-    <div class="postulate-label">Empirical Claim · Trust Asymmetry Under Power</div>
+    <div class="postulate-label">Claim H1, not supported by our first test: trust asymmetry under power</div>
     <p>Agents are <em>less likely to break the trust</em> of agents who are more powerful than themselves. Power therefore stabilizes trust asymmetrically, in favor of the higher-power node.</p>
   </div>
+
+  <p>We tested this in two trust networks (§9.3) and did not find it. More powerful people do draw fewer negative ratings from less powerful ones, but the pattern comes from who is <em>rating</em>: experienced members give more negative ratings to everyone. Once that is taken into account, being powerful gives no protection. We keep the claim here because online ratings are a narrow setting, but nothing in §8 relies on it any longer.</p>
 
   <!-- FIGURE 6: TRUST-POWER MATRIX -->
   <figure>
@@ -1431,32 +1557,25 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
       <line x1="80" y1="170" x2="540" y2="170" stroke="var(--rule)" stroke-dasharray="2 4"/>
 
       <!-- axis labels -->
-      <text x="540" y="320" text-anchor="end" class="axis-label">POWER →</text>
-      <text x="80" y="32" text-anchor="start" class="axis-label">↑ TRUST STABILITY</text>
+      <text x="540" y="320" text-anchor="end" class="axis-label">Power</text>
+      <text x="80" y="32" text-anchor="start" class="axis-label">Trust</text>
 
       <!-- quadrant labels -->
-      <text x="195" y="100" text-anchor="middle" class="annot" style="font-size:10px">low-power · high-trust</text>
-      <text x="195" y="115" text-anchor="middle" class="annot" style="font-size:9px;fill:var(--ink-mute)">vulnerable allies</text>
-
-      <text x="425" y="100" text-anchor="middle" class="accent" style="font-size:11px;font-weight:600">▣ operating zone</text>
-      <text x="425" y="115" text-anchor="middle" class="annot" style="font-size:9px;">trust holds under pressure</text>
-
-      <text x="195" y="230" text-anchor="middle" class="annot" style="font-size:10px">low-power · low-trust</text>
-      <text x="195" y="245" text-anchor="middle" class="annot" style="font-size:9px;fill:var(--ink-mute)">noise</text>
-
-      <text x="425" y="230" text-anchor="middle" class="annot" style="font-size:10px;fill:var(--terra)">high-power · low-trust</text>
-      <text x="425" y="245" text-anchor="middle" class="annot" style="font-size:9px;fill:var(--ink-mute)">risk surface</text>
+      <text x="92" y="60" text-anchor="start" style="font-size:13px">Low power, high trust</text><text x="92" y="77" text-anchor="start" class="annot" style="font-size:12px">allies who need backing</text>
+      <text x="528" y="60" text-anchor="end" style="font-size:13px">High power, high trust</text><text x="528" y="77" text-anchor="end" class="annot" style="font-size:12px">where a goal is safest</text>
+      <text x="92" y="274" text-anchor="start" style="font-size:13px">Low power, low trust</text><text x="92" y="291" text-anchor="start" class="annot" style="font-size:12px">little effect either way</text>
+      <text x="528" y="274" text-anchor="end" style="font-size:13px">High power, low trust</text><text x="528" y="291" text-anchor="end" class="annot" style="font-size:12px">the largest risk</text>
 
       <!-- agents -->
       <g>
         <circle cx="160" cy="120" r="6" fill="var(--lime)" fill-opacity="0.7"/>
         <text x="172" y="124" class="annot" style="font-size:10px">a₁</text>
 
-        <circle cx="220" cy="90" r="6" fill="var(--lime)" fill-opacity="0.7"/>
-        <text x="232" y="94" class="annot" style="font-size:10px">a₂</text>
+        <circle cx="245" cy="118" r="6" fill="var(--lime)" fill-opacity="0.7"/>
+        <text x="257" y="122" class="annot" style="font-size:10px">a₂</text>
 
-        <circle cx="420" cy="80" r="9" fill="var(--lime)"/>
-        <text x="435" y="84" class="annot" style="font-size:10px;fill:var(--lime)">a₃ ★</text>
+        <circle cx="400" cy="112" r="9" fill="var(--lime)"/>
+        <text x="415" y="116" class="annot" style="font-size:12px">a₃</text>
 
         <circle cx="475" cy="135" r="8" fill="var(--lime)" fill-opacity="0.9"/>
         <text x="490" y="139" class="annot" style="font-size:10px">a₄</text>
@@ -1464,27 +1583,24 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <circle cx="370" cy="230" r="6" fill="var(--terra)" fill-opacity="0.8"/>
         <text x="382" y="234" class="annot" style="font-size:10px">a₅</text>
 
-        <circle cx="465" cy="260" r="7" fill="var(--terra)" fill-opacity="0.8"/>
-        <text x="478" y="264" class="annot" style="font-size:10px">a₆</text>
+        <circle cx="465" cy="205" r="7" fill="var(--terra)" fill-opacity="0.8"/>
+        <text x="478" y="209" class="annot" style="font-size:10px">a₆</text>
 
-        <circle cx="170" cy="245" r="5" fill="var(--neu)"/>
-        <text x="182" y="249" class="annot" style="font-size:10px">a₇</text>
+        <circle cx="190" cy="232" r="5" fill="var(--neu)"/>
+        <text x="202" y="236" class="annot" style="font-size:10px">a₇</text>
 
-        <circle cx="130" cy="270" r="5" fill="var(--neu)"/>
-        <text x="142" y="274" class="annot" style="font-size:10px">a₈</text>
+        <circle cx="130" cy="205" r="5" fill="var(--neu)"/>
+        <text x="142" y="209" class="annot" style="font-size:10px">a₈</text>
       </g>
-
-      <!-- footnote -->
-      <text x="80" y="345" class="annot" style="font-size:10px">★ agent within operating zone — high power, high trust stability — is least likely to defect</text>
     </svg>
-    <figcaption><span class="fig-num">FIG. 6</span>The trust–power plane. Agents in the high-power / high-trust quadrant are stable anchors; agents in the high-power / low-trust region are the largest risk surface. For a target reality to manifest, power must be <em>balanced</em> across the network — but not equalized — such that trust holds under load.</figcaption>
+    <figcaption><span class="fig-num">FIG. 6</span>The trust–power plane, with eight example agents. Agents in the high-power / high-trust quadrant are stable anchors; agents in the high-power / low-trust region are the largest risk surface. For a target reality to manifest, power must be <em>balanced</em> across the network — but not equalized — such that trust holds under load.</figcaption>
   </figure>
 
   <p>The operational consequence is direct. For a reality to be achieved, we must (i) segregate which agents are powerful, (ii) for any prompt or alignment we attempt to introduce, ensure those high-power agents' needs and wants are met first, and (iii) balance power across the network such that trust does not collapse asymmetrically.</p>
 
   <p>This is the closing line of the trust/power section, and it is worth stating as a heuristic:</p>
 
-  <div class="postulate" style="border-left-color: var(--terra); background: rgba(255, 107, 71, 0.04);">
+  <div class="postulate" style="border-left-color: var(--terra); background: rgba(255, 111, 71, 0.04);">
     <div class="postulate-label" style="color:var(--terra)">Heuristic</div>
     <p style="color:var(--ink);"><strong>Power needs to be balanced for trust to work out.</strong> When power is wildly unequal across the network, trust degrades along the steepest gradient and the manifestation probability $P^{\ast}$ drops independently of the underlying $N, W, S$ alignment.</p>
   </div>
@@ -1493,13 +1609,13 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
     <div class="case-label">Helix · The Team on the Trust × Power Plane</div>
     <p>Locating the Helix team on Figure 6: $a_1$ (CEO) and $a_2$ (CTO) sit firmly in the high-power, high-trust quadrant — the operating zone. $a_7$ (lead investor) sits adjacent to them, slightly outside the daily operating loop but with formal power that exceeds either co-founder's. $a_4$ (Head of Product) and $a_5$ (Lead Designer) occupy the low-to-medium power, high-trust quadrant: they are the "vulnerable allies" of the framework — fully aligned, but without the leverage to drive Helix on their own.</p>
     <p>The interesting agents are $a_3$ and $a_6$. $a_3$ (VP Engineering) is medium-power with asymmetric trust — high downward trust from $a_1$, lower lateral trust from $a_2$. He is the trust risk surface. $a_6$ (Head of GTM) is medium-to-high power but his trust is conditional on revenue performance — a single bad quarter would relocate him to the lower-right quadrant (high-power / low-trust), the framework's largest risk region.</p>
-    <p>The operational implication is direct. Any prompt OGI emits to $a_3$ must come from, or be visibly endorsed by, an agent of higher power than $a_2$ — otherwise the trust asymmetry under power (§6.2) will cause $a_3$ to read the prompt as gatekeeping. In practice this means $a_1$ delivers the reframe to $a_3$, not $a_2$.</p>
+    <p>The operational implication is direct. Any prompt OGI emits to $a_3$ must come from, or be visibly endorsed by, an agent of higher power than $a_2$ — otherwise $a_3$ will read it as more gatekeeping, because the edge $\varphi(a_2, a_3)$ is already negative. In practice this means $a_1$ delivers the reframe to $a_3$, not $a_2$.</p>
   </div>
 </section>
 
 <!-- ═══════════════════════ §7 ════════════════════════ -->
 <section id="s7">
-  <h2><span class="section-num">§07</span>Awareness · The Navigation Coordinate</h2>
+  <h2><span class="section-num">§07</span>Awareness</h2>
 
   <p>There is a final state variable we have so far left implicit: <em>awareness</em>. Agents differ — sometimes dramatically — in the degree to which they consciously perceive the simulation they are embedded in. We now make this concrete.</p>
 
@@ -1536,7 +1652,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <td class="neg-pole"><span class="pole-sanskrit">Rasātala</span><span class="pole-keyword">Grasping</span></td>
         <td class="axis-name">Will</td>
         <td class="pos-pole"><span class="pole-sanskrit">Tapaḥ</span><span class="pole-keyword">Discipline</span></td>
-        <td class="weight">0.93</td>
+        <td class="weight">0.94</td>
       </tr>
       <tr>
         <td class="j">5</td>
@@ -1588,156 +1704,156 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
       <!-- j=7: Reality-Contact -->
       <g transform="translate(0, 60)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.45)" stroke="rgba(255,107,71,0.55)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.28)" stroke="rgba(255,111,71,0.55)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.45)" stroke="rgba(212,255,61,0.55)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:rgba(10,10,11,0.6);font-family:'Fraunces',serif">Pātāla</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--bg);font-family:'DM Sans',sans-serif">Fear</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">REALITY-CONTACT</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.28)" stroke="rgba(184,235,208,0.55)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-soft);font-family:'Geist',sans-serif">Pātāla</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Fear</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">REALITY-CONTACT</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="363" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="264" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:rgba(10,10,11,0.6);font-family:'Fraunces',serif">Satya</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--bg);font-family:'DM Sans',sans-serif">Truth</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:rgba(10,10,11,0.55);font-family:'JetBrains Mono',monospace">w=1.00</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-soft);font-family:'Geist',sans-serif">Satya</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Truth</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-soft);font-family:'Geist',sans-serif">w=1.00</text>
       </g>
 
       <!-- j=6: Will -->
       <g transform="translate(0, 130)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.38)" stroke="rgba(255,107,71,0.48)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.24)" stroke="rgba(255,111,71,0.48)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.38)" stroke="rgba(212,255,61,0.48)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:rgba(10,10,11,0.6);font-family:'Fraunces',serif">Rasātala</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--bg);font-family:'DM Sans',sans-serif">Grasping</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">WILL</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.24)" stroke="rgba(184,235,208,0.48)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-soft);font-family:'Geist',sans-serif">Rasātala</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Grasping</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">WILL</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="354" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="264" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:rgba(10,10,11,0.6);font-family:'Fraunces',serif">Tapaḥ</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--bg);font-family:'DM Sans',sans-serif">Discipline</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:rgba(10,10,11,0.55);font-family:'JetBrains Mono',monospace">w=0.93</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-soft);font-family:'Geist',sans-serif">Tapaḥ</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Discipline</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-soft);font-family:'Geist',sans-serif">w=0.94</text>
       </g>
 
       <!-- j=5: Generative -->
       <g transform="translate(0, 200)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.32)" stroke="rgba(255,107,71,0.42)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.20)" stroke="rgba(255,111,71,0.42)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.32)" stroke="rgba(212,255,61,0.42)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:rgba(10,10,11,0.6);font-family:'Fraunces',serif">Mahātala</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Anger</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">GENERATIVE</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.20)" stroke="rgba(184,235,208,0.42)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-soft);font-family:'Geist',sans-serif">Mahātala</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Anger</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">GENERATIVE</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="363" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="273" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:rgba(10,10,11,0.6);font-family:'Fraunces',serif">Janaḥ</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Creation</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">w=0.86</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-soft);font-family:'Geist',sans-serif">Janaḥ</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Creation</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'Geist',sans-serif">w=0.86</text>
       </g>
 
       <!-- j=4: Sight -->
       <g transform="translate(0, 270)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.25)" stroke="rgba(255,107,71,0.35)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.15)" stroke="rgba(255,111,71,0.35)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.25)" stroke="rgba(212,255,61,0.35)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Talātala</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Pride</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">SIGHT</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.15)" stroke="rgba(184,235,208,0.35)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Talātala</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Pride</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">SIGHT</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="372" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="255" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Mahaḥ</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Insight</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">w=0.77</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Mahaḥ</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Insight</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'Geist',sans-serif">w=0.77</text>
       </g>
 
       <!-- j=3: Interiority -->
       <g transform="translate(0, 340)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.20)" stroke="rgba(255,107,71,0.30)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.12)" stroke="rgba(255,111,71,0.30)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.20)" stroke="rgba(212,255,61,0.30)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Sutala</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Indulgence</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">INTERIORITY</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.12)" stroke="rgba(184,235,208,0.30)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Sutala</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Indulgence</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">INTERIORITY</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="354" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="273" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Svaḥ</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Reflection</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">w=0.67</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Svaḥ</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Reflection</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'Geist',sans-serif">w=0.67</text>
       </g>
 
       <!-- j=2: Wanting -->
       <g transform="translate(0, 410)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.15)" stroke="rgba(255,107,71,0.25)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.09)" stroke="rgba(255,111,71,0.25)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.15)" stroke="rgba(212,255,61,0.25)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Vitala</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Desire</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">WANTING</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.09)" stroke="rgba(184,235,208,0.25)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Vitala</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Desire</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">WANTING</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="345" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="318" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Bhuvaḥ</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Aspiration</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">w=0.53</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Bhuvaḥ</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Aspiration</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'Geist',sans-serif">w=0.53</text>
       </g>
 
       <!-- j=1: Ground -->
       <g transform="translate(0, 480)">
-        <rect x="10" y="0" width="180" height="58" fill="rgba(255,107,71,0.10)" stroke="rgba(255,107,71,0.20)" stroke-width="0.5"/>
+        <rect x="10" y="0" width="180" height="58" fill="rgba(255,111,71,0.06)" stroke="rgba(255,111,71,0.20)" stroke-width="0.5"/>
         <rect x="190" y="0" width="220" height="58" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="0.5"/>
-        <rect x="410" y="0" width="180" height="58" fill="rgba(212,255,61,0.10)" stroke="rgba(212,255,61,0.20)" stroke-width="0.5"/>
-        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Atala</text>
-        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Confusion</text>
-        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">GROUND</text>
+        <rect x="410" y="0" width="180" height="58" fill="rgba(184,235,208,0.06)" stroke="rgba(184,235,208,0.20)" stroke-width="0.5"/>
+        <text x="20" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Atala</text>
+        <text x="20" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Confusion</text>
+        <text x="300" y="18" text-anchor="middle" style="font-size:9px;letter-spacing:0.2em;fill:var(--ink-mute);font-family:'Geist',sans-serif">GROUND</text>
         <line x1="210" y1="36" x2="390" y2="36" stroke="var(--rule-strong)" stroke-width="1"/>
         <line x1="210" y1="32" x2="210" y2="40" stroke="var(--terra)" stroke-width="1.5"/>
         <line x1="300" y1="33" x2="300" y2="39" stroke="var(--ink-mute)" stroke-width="1"/>
         <line x1="390" y1="32" x2="390" y2="40" stroke="var(--lime)" stroke-width="1.5"/>
-        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'JetBrains Mono',monospace">−1</text>
-        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">0</text>
-        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'JetBrains Mono',monospace">+1</text>
+        <text x="210" y="50" text-anchor="middle" style="font-size:8px;fill:var(--terra);font-family:'Geist',sans-serif">−1</text>
+        <text x="300" y="50" text-anchor="middle" style="font-size:8px;fill:var(--ink-mute);font-family:'Geist',sans-serif">0</text>
+        <text x="390" y="50" text-anchor="middle" style="font-size:8px;fill:var(--lime);font-family:'Geist',sans-serif">+1</text>
         <circle cx="363" cy="36" r="4" fill="var(--lime)"/>
         <circle cx="336" cy="36" r="4" fill="var(--terra)"/>
-        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Fraunces',serif">Bhūḥ</text>
-        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'DM Sans',sans-serif">Embodiment</text>
-        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'JetBrains Mono',monospace">w=0.33</text>
+        <text x="420" y="22" style="font-size:10px;font-style:italic;fill:var(--ink-mute);font-family:'Geist',sans-serif">Bhūḥ</text>
+        <text x="420" y="44" style="font-size:14px;font-weight:600;fill:var(--ink);font-family:'Geist',sans-serif">Embodiment</text>
+        <text x="580" y="14" text-anchor="end" style="font-size:9px;fill:var(--ink-mute);font-family:'Geist',sans-serif">w=0.33</text>
       </g>
 
       <!-- legend at bottom -->
@@ -1748,7 +1864,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <text x="180" y="3" class="annot" style="font-size:9px">low-A agent (e.g. a₆)</text>
       </g>
     </svg>
-    <figcaption><span class="fig-num">FIG. 7</span>The seven paired axes of awareness. Each row is one bipolar axis with a negative pole (lower Loka, terracotta) and a positive pole (upper Loka, lime). Two example agents are positioned on each axis: $a_1$ (high awareness) sits in the positive zone of every axis; $a_6$ (low awareness) sits in the negative zone of five of seven axes. The awareness weights $w_j$ increase from Ground (the most local faculty) to Reality-Contact (the most global).</figcaption>
+    <figcaption><span class="fig-num">FIG. 7</span>The seven paired axes of awareness. Each row is one bipolar axis with a negative pole (lower Loka, orange) and a positive pole (upper Loka, green). Two example agents are positioned on each axis: $a_1$ (high awareness) sits in the positive zone of every axis; $a_6$ (low awareness) sits in the negative zone of five of seven axes. The awareness weights $w_j$ increase from Ground (the most local faculty) to Reality-Contact (the most global).</figcaption>
   </figure>
 
   <h3>7.2 The awareness state vector and the 7×7 coupling matrix</h3>
@@ -1764,15 +1880,15 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ul style="list-style:none; padding-left:0; margin: 14px 0 22px;">
     <li style="padding:6px 0 6px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;top:9px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;top:9px;">▸</span>
       $v_{i,j} = +1$: full expression of the positive pole (e.g., full Truth on axis $j=7$).
     </li>
     <li style="padding:6px 0 6px 28px; position:relative; border-bottom:1px dotted var(--rule);">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--terra);font-size:11px;top:9px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--terra);font-size:11px;top:9px;">▸</span>
       $v_{i,j} = -1$: full expression of the negative pole (e.g., full Fear on axis $j=7$).
     </li>
     <li style="padding:6px 0 6px 28px; position:relative;">
-      <span style="position:absolute;left:0;font-family:'JetBrains Mono',monospace;color:var(--ink-mute);font-size:11px;top:9px;">▸</span>
+      <span style="position:absolute;left:0;font-family:'Geist',sans-serif;color:var(--ink-mute);font-size:11px;top:9px;">▸</span>
       $v_{i,j} = 0$: the axis is neither engaged positively nor negatively at this moment.
     </li>
   </ul>
@@ -1792,20 +1908,33 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; margin: 14px 0 22px;">
     <li style="padding:10px 0 10px 32px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--terra);font-size:11px;letter-spacing:0.1em;">a.</span>
-      <strong>Negative poles absorb.</strong> When $v_{i,j} &lt; 0$, the diagonal entry of $\Gamma_i$ at $j$ is small — the axis sits near its negative pole with weak restoring force toward zero. Pulling out of Fear, Grasping, or Pride is hard precisely because the negative pole is locally stable.
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--terra);font-size:11px;letter-spacing:0.1em;">a.</span>
+      <strong>Negative poles absorb.</strong> When $v_{i,j} &lt; 0$, the diagonal entry of $\Gamma_i$ at $j$ is small — the axis sits near its negative pole with weak restoring force toward zero. Pulling out of Fear, Grasping, or Pride is slow because little pulls the agent back.
     </li>
     <li style="padding:10px 0 10px 32px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.1em;">b.</span>
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.1em;">b.</span>
       <strong>Positive poles radiate.</strong> When $v_{i,j} &gt; 0$, the corresponding entry of $\Gamma_i$ is larger — positive states are <em>not</em> permanently stable; they require active maintenance against drift. This is the structural reason an awareness practice requires daily effort and a single bad period collapses progress.
     </li>
     <li style="padding:10px 0 10px 32px; position:relative;">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--terra);font-size:11px;letter-spacing:0.1em;">c.</span>
-      <strong>Falling propagates; rising does not.</strong> The off-diagonal entries of $\mathbf{C}_i$ are sign-asymmetric. A negative shift on one axis propagates negative shifts on others (Fear pulls Grasping downward, which pulls Anger downward, which pulls Pride downward — a cascade). A positive shift propagates weakly. The eigenvalues of $\mathbf{C}_i$ governing negative motion have larger magnitude than those governing positive motion.
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--terra);font-size:11px;letter-spacing:0.1em;">c.</span>
+      <strong>Falling propagates; rising does not.</strong> The off-diagonal entries of $\mathbf{C}_i$ are sign-asymmetric. A negative shift on one axis propagates negative shifts on others (Fear pulls Grasping downward, which pulls Anger downward, which pulls Pride downward — a cascade). A positive shift propagates weakly. We write $\mathbf{C}_i^{-}$ and $\Gamma_i^{-}$ for the values that apply when axes are negative, and $\mathbf{C}_i^{+}$ and $\Gamma_i^{+}$ when they are positive.
     </li>
   </ol>
 
   <p>The three asymmetries together formalize the intuition that <em>falling is easier than rising</em>. They are testable as sign-dependent regressions on observed transition rates in agent-state data. We commit to this in §9.1.</p>
+
+  <div class="postulate">
+    <div class="postulate-label">Condition for a collapse that feeds itself</div>
+    <p>Let $s(\cdot)$ be the largest real part of a matrix's eigenvalues. Suppose coupling between axes is never negative, every axis reaches every other through $\mathbf{C}_i^{-}$, and there is no outside input. If</p>
+    <div class="equation" style="background:transparent;border:none;padding:8px 0;margin:8px 0;">
+      $$ s\!\left(\mathbf{C}_i^{+} - \Gamma_i^{+}\right) \;<\; 0 \;<\; s\!\left(\mathbf{C}_i^{-} - \Gamma_i^{-}\right) $$
+      <span class="eq-num">(11a)</span>
+    </div>
+    <p>then an all-positive state fades toward zero unless it is maintained, while an all-negative state deepens until it reaches the edge of the cube.</p>
+    <p><em>Why.</em> With non-negative coupling, a state that starts all-positive stays so, and likewise all-negative, so equation (11) is linear on each side. On the positive side every eigenvalue has a negative real part, so the state decays. On the negative side the leading eigenvalue is positive and, by the Perron–Frobenius theorem, its direction has entries of one sign, so every negative state has a part that grows.</p>
+  </div>
+
+  <p>Equation (11) describes motion inside the cube $[-1,+1]^7$. An axis that reaches an edge stays there until something pushes it back.</p>
 
   <h3>7.3 Scalar awareness</h3>
 
@@ -1827,7 +1956,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <p>Two structural choices in this formula are worth stating explicitly. First, the use of $\max(0, v_{i,j})$ — the positive part — encodes the central claim of the framework: <strong>awareness exists only in the positive pole.</strong> Being deep in Fear, Grasping, or Pride does not contribute to awareness; it contributes to the agent's overall <em>state</em>, but not to their awareness. An agent at $v_{i,j} = -1$ on every axis has $A = 0$. An agent at $v_{i,j} = +1$ on every axis has $A = 1$.</p>
 
-  <p>Second, the logarithmic weighting prioritizes the more global faculties. Reality-Contact ($w_7 = 1.00$) and Will ($w_6 = 0.93$) dominate; Ground ($w_1 = 0.33$) and Wanting ($w_2 = 0.53$) matter less per unit positive expression. This reflects the empirical reading that a fully-embodied agent who has no Reality-Contact is less aware than a partially-embodied agent who does. The weighting can be tuned without changing the framework's structure.</p>
+  <p>Second, the logarithmic weighting prioritizes the more global faculties. Reality-Contact ($w_7 = 1.00$) and Will ($w_6 = 0.94$) dominate; Ground ($w_1 = 0.33$) and Wanting ($w_2 = 0.53$) matter less per unit positive expression. This reflects the empirical reading that a fully-embodied agent who has no Reality-Contact is less aware than a partially-embodied agent who does. The weighting can be tuned without changing the framework's structure.</p>
 
   <p>The <strong>coupling-aware awareness</strong>, $A^{*}(a_i)$, is the underlying theoretical quantity:</p>
 
@@ -1836,7 +1965,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
     <span class="eq-num">(14)</span>
   </div>
 
-  <p>where $s_{i,j} \in [0,1]$ is the stability of axis $j$ for agent $a_i$ in its current positive position — operationally, the magnitude of the diagonal entry of $\Gamma_i$ at $j$ when $v_{i,j} > 0$, suitably normalized. Two agents with identical $\mathbf{v}_i$ may have very different effective awareness: one whose Truth is stable under pressure and one whose Truth collapses into Fear at the first stressor have the same $A$ but very different $A^{*}$. The framework commits to $A^{*}$ as the theoretical quantity and $A$ as the operational proxy.</p>
+  <p>where $s_{i,j} \in [0,1]$ is the stability of axis $j$ for agent $a_i$ in its current positive position — operationally, $s_{i,j} = 1/(1 + \Gamma^{+}_{i,jj}/\Gamma_0)$ for a reference rate $\Gamma_0$. A strong pull back toward zero means a positive state that does not last, so stability falls as $\Gamma^{+}$ rises. Two agents with identical $\mathbf{v}_i$ may have very different effective awareness: one whose Truth is stable under pressure and one whose Truth collapses into Fear at the first stressor have the same $A$ but very different $A^{*}$. The framework commits to $A^{*}$ as the theoretical quantity and $A$ as the operational proxy.</p>
 
   <h3>7.4 Observable proxies</h3>
 
@@ -1844,28 +1973,28 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; margin: 14px 0 22px;">
     <li style="padding:10px 0 10px 36px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">①</span>
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">1.</span>
       <strong>Counterfactual articulation.</strong> Agents with high positive Sight and Reflection articulate paths-not-taken and their consequences; agents at the negative poles describe only the actual path. <em>Operationalization:</em> count the distinct counterfactual branches an agent produces when asked about a recent decision. Maps primarily to axes 3 (Interiority) and 4 (Sight).
     </li>
     <li style="padding:10px 0 10px 36px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">②</span>
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">2.</span>
       <strong>Consistency under pressure.</strong> Agents with stable positive Will maintain stated values under stress; agents at the Grasping pole reveal a different value structure when stressed. <em>Operationalization:</em> compare stated and revealed preferences across high-stress and low-stress observation windows. Maps primarily to axis 6 (Will).
     </li>
     <li style="padding:10px 0 10px 36px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">③</span>
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">3.</span>
       <strong>Time horizon.</strong> Negative poles operate on shorter horizons (Fear → immediate, Pride → near-term reputation); positive poles hold longer arcs. <em>Operationalization:</em> extract the median time-distance of consequences invoked in the agent's own communication. Maps primarily to axes 2 (Wanting) and 7 (Reality-Contact).
     </li>
     <li style="padding:10px 0 10px 36px; position:relative;">
-      <span style="position:absolute;left:0;top:11px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">④</span>
+      <span style="position:absolute;left:0;top:11px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">4.</span>
       <strong>Self-reference.</strong> Agents with positive Interiority and Reality-Contact can describe their own current axis positions when prompted with the framework; agents at the Fear pole cannot — they <em>are</em> the state. <em>Operationalization:</em> test whether an agent can correctly locate themselves on the seven axes when given the basis.
     </li>
   </ol>
 
   <p>None of these is decisive alone. Together they form a behavioral signature that estimates $\mathbf{v}_i$ to within usable precision.</p>
 
-  <p>The empirical claim of §7 can now be stated precisely. <strong>Agents with higher $A(a_i)$ hold disproportionate power</strong>, because awareness is itself a multiplier on every other agent capability. An aware agent's needs are more legible, wants are more articulate, and skills are more deployable, because the agent can model the consequences of their own actions inside the simulation. The claim is empirical and testable: across a matched population, $A(a_i)$ should correlate with network influence controlling for resources and tenure. We commit to this in §9.1.</p>
+  <p>The empirical claim of §7 can now be stated precisely. <strong>We expect agents with higher $A(a_i)$ to hold disproportionate power</strong>, because awareness is itself a multiplier on every other agent capability. An aware agent's needs are more legible, wants are more articulate, and skills are more deployable, because the agent can model the consequences of their own actions inside the simulation. The claim is empirical and testable: across a matched population, $A(a_i)$ should correlate with network influence controlling for resources and tenure. We commit to this in §9.1.</p>
 
-  <p>To establish a better reality across a mixed population — some with $A$ near 1, some near 0, most between — we must design the prompting system such that <em>more aware agents hold more power</em>. This is not an ideological claim; it is a stability claim. A population in which low-$A$ agents accumulate high power without a corresponding awareness substrate is one in which trust balance fails (§6) and $P^{\ast}$ collapses regardless of how well-aligned $N, W, S$ otherwise appear.</p>
+  <p>To establish a better reality across a mixed population — some with $A$ near 1, some near 0, most between — the framework predicts more stability when <em>more aware agents hold more power</em>. This is a prediction about groups, and it depends on H2, which is untested. It is not a licence to rank people: $A$ is a rough estimate from a few signals, and using it to decide who is hired, promoted or heard would be a misuse (§8.4). A population in which low-$A$ agents accumulate high power without a corresponding awareness substrate is one in which trust balance fails (§6) and $P^{\ast}$ collapses regardless of how well-aligned $N, W, S$ otherwise appear.</p>
 
   <div class="case">
     <div class="case-label">Helix · The Team on the Seven Axes</div>
@@ -1873,15 +2002,17 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
     <p><strong>$a_1$ (CEO).</strong> $\mathbf{v}_1 \approx (+0.7,\, +0.5,\, +0.6,\, +0.8,\, +0.7,\, +0.6,\, +0.7)$. Positive across every axis. Strongest on Sight (Insight reading the market) and Reality-Contact (Truth-oriented, not Fear-driven). $A(a_1) \approx 0.66$.</p>
 
-    <p><strong>$a_2$ (CTO).</strong> $\mathbf{v}_2 \approx (+0.5,\, +0.3,\, +0.4,\, -0.2,\, +0.5,\, +0.4,\, +0.5)$. <em>Negative on Sight</em> — eighteen months of operational overhead has shifted his Sight axis toward Pride: he sees his own frustration more clearly than he sees the strategic landscape. Positive elsewhere but his Will axis is degraded from Discipline toward neutral. $A(a_2) \approx 0.48$.</p>
+    <p><strong>$a_2$ (CTO).</strong> $\mathbf{v}_2 \approx (+0.5,\, +0.3,\, +0.4,\, -0.2,\, +0.5,\, +0.4,\, +0.5)$. <em>Negative on Sight</em> — eighteen months of operational overhead has shifted his Sight axis toward Pride: he sees his own frustration more clearly than he sees the strategic landscape. Positive elsewhere but his Will axis is degraded from Discipline toward neutral. $A(a_2) \approx 0.37$.</p>
 
-    <p><strong>$a_3$ (VP Engineering).</strong> $\mathbf{v}_3 \approx (+0.4,\, +0.2,\, +0.1,\, -0.3,\, 0,\, -0.4,\, +0.1)$. <em>Negative on Will</em> (Grasping the engineering domain he wants to own) and <em>negative on Sight</em> (Pride about his role boundaries). Wanting axis tilts toward Aspiration but not strongly. $A(a_3) \approx 0.22$.</p>
+    <p><strong>$a_3$ (VP Engineering).</strong> $\mathbf{v}_3 \approx (+0.4,\, +0.2,\, +0.1,\, -0.3,\, 0,\, -0.4,\, +0.1)$. <em>Negative on Will</em> (Grasping the engineering domain he wants to own) and <em>negative on Sight</em> (Pride about his role boundaries). Wanting axis tilts toward Aspiration but not strongly. $A(a_3) \approx 0.08$.</p>
 
-    <p><strong>$a_5$ (Lead Designer).</strong> $\mathbf{v}_5 \approx (+0.6,\, +0.5,\, +0.7,\, +0.6,\, +0.8,\, +0.5,\, +0.4)$. Strongest on Generative (Creation flows through him), high on Interiority. $A(a_5) \approx 0.62$.</p>
+    <p><strong>$a_5$ (Lead Designer).</strong> $\mathbf{v}_5 \approx (+0.6,\, +0.5,\, +0.7,\, +0.6,\, +0.8,\, +0.5,\, +0.4)$. Strongest on Generative (Creation flows through him), high on Interiority. $A(a_5) \approx 0.58$.</p>
 
     <p><strong>$a_6$ (Head of GTM).</strong> $\mathbf{v}_6 \approx (+0.4,\, +0.2,\, -0.3,\, -0.5,\, -0.3,\, -0.4,\, -0.4)$. <em>Negative on five of seven axes.</em> Mildly embodied and aspirational on the lower axes; Indulgence rather than Reflection on Interiority; Pride collapse on Sight; Anger on Generative; Grasping on Will; Fear on Reality-Contact. Not because he is less capable — because his coupling matrix $\mathbf{C}_6$ has activated the cascade described in §7.2(c): the perceived Helix threat propagated downward through five axes simultaneously. $A(a_6) \approx 0.05$.</p>
 
     <p>The intervention strategy follows directly from the axis profiles. Prompts to high-$A$ agents ($a_1, a_5$) can be <em>frames</em> — abstract, future-tense, value-laden — because their Reality-Contact and Sight axes are positive and stable, so frames integrate into their model without first triggering a defensive collapse. Prompts to low-$A$ agents ($a_6$) must be <em>numbers</em> — concrete, present-tense, fungible — because his Reality-Contact axis is at Fear and any frame would be filtered through threat-detection before reaching cognition. Numbers reach the Ground axis (which is still positive for him) without being filtered through Fear.</p>
+
+    <p>$a_3$ is close to $a_6$ on this measure (0.08 against 0.05), so a vision would not land there either. But $a_3$'s Reality-Contact is slightly positive, not at Fear. The workable form is a concrete offer: scope, headcount and reporting line.</p>
 
     <p>The CTO ($a_2$) is the most delicate case. His Sight axis is negative (Pride-collapse), but his other axes are positive. A prompt that engages the positive axes (Reality-Contact, Generative) while not requiring him to surrender Pride on the Sight axis is the workable intervention — which is exactly what P-01 in §8.3 does (reframe Helix as the technical-frontier project he has authority over, rather than asking him to admit he was wrong about delegation).</p>
   </div>
@@ -1935,18 +2066,18 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
       <!-- layer 4: OGI orthogonal -->
       <rect x="40" y="260" width="380" height="120" fill="var(--lime)" fill-opacity="0.06" stroke="var(--lime)" stroke-width="1.5"/>
-      <text x="230" y="285" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.2em;fill:var(--lime);font-weight:600">⟂ ORTHOGONAL GENERAL INTELLIGENCE</text>
+      <text x="230" y="285" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.2em;fill:var(--lime);font-weight:600">ORTHOGONAL GENERAL INTELLIGENCE</text>
 
       <g transform="translate(70, 305)">
-        <text x="0" y="14" class="annot" style="font-size:10px;fill:var(--ink-soft)">① observe agent context (N, W, S)</text>
-        <text x="0" y="32" class="annot" style="font-size:10px;fill:var(--ink-soft)">② model trust × power × awareness</text>
-        <text x="0" y="50" class="annot" style="font-size:10px;fill:var(--ink-soft)">③ compute gap to target reality (N*, W*, S*)</text>
-        <text x="0" y="68" class="annot" style="font-size:10px;fill:var(--ink-soft)">④ emit minimal-cost prompts to aligned agents</text>
+        <text x="0" y="14" class="annot" style="font-size:10px;fill:var(--ink-soft)">1. observe agent context (N, W, S)</text>
+        <text x="0" y="32" class="annot" style="font-size:10px;fill:var(--ink-soft)">2. model trust × power × awareness</text>
+        <text x="0" y="50" class="annot" style="font-size:10px;fill:var(--ink-soft)">3. compute gap to target reality (N*, W*, S*)</text>
+        <text x="0" y="68" class="annot" style="font-size:10px;fill:var(--ink-soft)">4. emit minimal-cost prompts to aligned agents</text>
       </g>
 
       <!-- vertical orthogonal arrow on right side -->
       <line x1="490" y1="50" x2="490" y2="370" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <text x="490" y="42" text-anchor="middle" class="accent" style="font-size:11px;letter-spacing:0.15em">⟂ axis</text>
+      <text x="490" y="42" text-anchor="middle" class="accent" style="font-size:11px;letter-spacing:0.15em">OGI axis</text>
       <line x1="420" y1="305" x2="490" y2="305" stroke="var(--lime)" stroke-width="1.5" marker-end="url(#arr-ogi)"/>
       <text x="510" y="309" class="annot" style="font-size:10px;fill:var(--lime)">navigates</text>
       <text x="510" y="322" class="annot" style="font-size:10px;fill:var(--lime)">across all</text>
@@ -1965,19 +2096,19 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; margin: 18px 0 24px;">
     <li style="padding:14px 0 14px 56px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:12px;">① OBS</span>
-      Collect context on each agent — actual needs, articulated wants, demonstrated skills — without coercive surveillance. Most context already leaks through agents' own behavior.
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:12px;">1. OBS</span>
+      Collect context on each agent — actual needs, articulated wants, demonstrated skills — with their knowledge and consent. The best source is usually to ask.
     </li>
     <li style="padding:14px 0 14px 56px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:12px;">② MODEL</span>
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:12px;">2. MODEL</span>
       Estimate the trust × power × awareness manifold across the population. Identify high-leverage agents and risk surfaces.
     </li>
     <li style="padding:14px 0 14px 56px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:12px;">③ GAP</span>
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:12px;">3. GAP</span>
       Compute the distance between current state $(N, W, S)$ and the equilibrium $(N^{\ast}, W^{\ast}, S^{\ast})$ required by the target reality.
     </li>
     <li style="padding:14px 0 14px 56px; position:relative;">
-      <span style="position:absolute;left:0;top:14px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:12px;">④ PROMPT</span>
+      <span style="position:absolute;left:0;top:14px;font-family:'Geist',sans-serif;color:var(--lime);font-size:12px;">4. PROMPT</span>
       Emit the minimal-cost set of prompts to the right agents — reframings, introductions, sequencing — that close the gap while preserving trust and balancing power.
     </li>
   </ol>
@@ -1994,25 +2125,25 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
     <div class="case-label">Worked Example · The Three Prompts</div>
     <p>Returning to the Helix team a final time. The starting position is the configuration computed in §5.1: $P^{\ast}_{\mathrm{Helix}} \approx 0.47$. The agent population is ambitious but currently misaligned. The manifestation gap is real but not catastrophic. This is the typical entry point for an OGI engagement.</p>
 
-    <p style="margin-top: 18px;"><strong>① OBS.</strong> OGI ingests observable agent state under consent. For $a_2$ (CTO), commit-history and meeting-load data reveal eighteen months of declining individual-contribution time and rising operational overhead — the structural signature of a frustrated craft-want. For $a_3$ (VP Eng), 1:1 cadence and roadmap-ownership signals reveal a clear want to <em>own</em> a domain that is currently gated. For $a_6$ (Head of GTM), pipeline data and forecast-confidence signals reveal a motion that is high-leverage but fragile — and therefore acutely sensitive to perceived product fragmentation.</p>
+    <p style="margin-top: 18px;"><strong>1. OBS.</strong> OGI ingests observable agent state under consent. For $a_2$ (CTO), commit-history and meeting-load data reveal eighteen months of declining individual-contribution time and rising operational overhead — the structural signature of a frustrated craft-want. For $a_3$ (VP Eng), 1:1 cadence and roadmap-ownership signals reveal a clear want to <em>own</em> a domain that is currently gated. For $a_6$ (Head of GTM), pipeline data and forecast-confidence signals reveal a motion that is high-leverage but fragile — and therefore acutely sensitive to perceived product fragmentation.</p>
 
-    <p><strong>② MODEL.</strong> OGI fits the trust × power × awareness manifold (§6, §7). $a_1, a_2, a_5, a_7$ are high-awareness and well-trusted, spanning the power spectrum. $a_3$ is the trust risk surface — medium power, asymmetric trust with $a_2$. $a_6$ is medium-to-high power but lower-awareness; he reads Helix tactically (revenue threat) rather than strategically (account expansion).</p>
+    <p><strong>2. MODEL.</strong> OGI fits the trust × power × awareness manifold (§6, §7). $a_1$ and $a_5$ are high-awareness and well-trusted; $a_2$ is trusted but sits mid-range. $a_3$ is the trust risk surface — medium power, asymmetric trust with $a_2$. $a_6$ is medium-to-high power but lower-awareness; he reads Helix tactically (revenue threat) rather than strategically (account expansion).</p>
 
-    <p><strong>③ GAP.</strong> The three under-equilibrium cells identified in §5.1 are $a_2$'s $W$, $a_3$'s $(N, W)$ pair, and $a_6$'s $W$. The minimum-cost intervention is therefore at most three agents wide. $a_1, a_4, a_5, a_7$ require no prompting — they are already at or near equilibrium.</p>
+    <p><strong>3. GAP.</strong> The three under-equilibrium cells identified in §5.1 are $a_2$'s $W$, $a_3$'s $(N, W)$ pair, and $a_6$'s $W$. By the rule in §5.1, $a_6$ comes first as the only opponent with power, then $a_3$ and $a_2$ as the two largest gains. The other four have room to grow, but Helix does not wait on them.</p>
 
-    <p><strong>④ PROMPT.</strong> OGI emits exactly three prompts:</p>
+    <p><strong>4. PROMPT.</strong> OGI emits exactly three prompts:</p>
 
     <ol style="list-style:none; padding-left:0; margin: 14px 0;">
       <li style="padding: 14px 0 14px 52px; position:relative; border-bottom: 1px dotted var(--rule);">
-        <span style="position:absolute;left:0;top:16px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">P‑01</span>
+        <span style="position:absolute;left:0;top:16px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">P‑01</span>
         <strong>To $a_2$ (CTO).</strong> Reframe Helix as the technical-frontier project his craft-want has been searching for. Surface specific decisions where he holds primary authority — model selection, inference architecture, evaluation framework. Delivered as a frame, not a number. Net effect: $W_2: 0.4 \to 0.8$.
       </li>
       <li style="padding: 14px 0 14px 52px; position:relative; border-bottom: 1px dotted var(--rule);">
-        <span style="position:absolute;left:0;top:16px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">P‑02</span>
-        <strong>To $a_3$ (VP Eng).</strong> Reframe Helix as a <em>new</em> organization he gets to build from zero — not as a fight over the existing engineering org. Converts the "own a domain" want from a threat against $a_2$ into a parallel vehicle. <em>Delivered by $a_1$, not $a_2$</em>, to neutralize the trust asymmetry under power (§6). Net effect: $W_3: 0.2 \to 0.7$; $N_3: 0.6 \to 0.8$ as career-risk falls.
+        <span style="position:absolute;left:0;top:16px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">P‑02</span>
+        <strong>To $a_3$ (VP Eng).</strong> Reframe Helix as a <em>new</em> organization he gets to build from zero — not as a fight over the existing engineering org. Converts the "own a domain" want from a threat against $a_2$ into a parallel vehicle. <em>Delivered by $a_1$, not $a_2$</em>, because the edge between $a_2$ and $a_3$ is negative (§3.1). Net effect: $W_3: 0.2 \to 0.7$; $N_3: 0.6 \to 0.8$ as career-risk falls. Delivered as a concrete offer: scope, headcount, reporting line.
       </li>
       <li style="padding: 14px 0 14px 52px; position:relative;">
-        <span style="position:absolute;left:0;top:16px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:11px;letter-spacing:0.15em;">P‑03</span>
+        <span style="position:absolute;left:0;top:16px;font-family:'Geist',sans-serif;color:var(--lime);font-size:11px;letter-spacing:0.15em;">P‑03</span>
         <strong>To $a_6$ (Head of GTM).</strong> Surface enterprise-upsell pricing math that turns Helix from a cannibalization risk into a ~1.4× ARR-per-account expansion lever. Delivered as a number, not a frame, because $a_6$ reads the company through revenue. Net effect: $W_6: 0.3 \to 0.7$.
       </li>
     </ol>
@@ -2036,7 +2167,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
       <!-- Title labels -->
       <text x="150" y="30" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.18em;fill:var(--terra)">BEFORE · P* ≈ 0.47</text>
-      <text x="450" y="30" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.18em;fill:var(--lime)">AFTER · P* ≈ 0.71</text>
+      <text x="450" y="30" text-anchor="middle" class="annot" style="font-size:11px;letter-spacing:0.18em;fill:var(--lime)">AFTER · P* ≈ 0.70</text>
 
       <!-- vertical divider -->
       <line x1="300" y1="50" x2="300" y2="370" stroke="var(--rule)" stroke-dasharray="2 4"/>
@@ -2142,7 +2273,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <text x="0" y="216" class="annot" style="font-size:10px;fill:var(--ink)">Σ</text>
         <rect x="20" y="206" width="190" height="12" fill="var(--bg-soft)" stroke="var(--rule)"/>
         <rect x="20" y="206" width="173" height="12" fill="url(#bar-grad-post)"/>
-        <text x="216" y="216" class="annot" style="font-size:10px;fill:var(--lime);font-weight:600">2.45</text>
+        <text x="216" y="216" class="annot" style="font-size:10px;fill:var(--lime);font-weight:600">2.44</text>
       </g>
 
       <!-- bottom legend -->
@@ -2155,17 +2286,30 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
         <text x="0" y="3" class="annot" style="font-size:10px;letter-spacing:0.05em;">Three prompts, surgically placed · pairwise φ(a₂,a₃) remains negative · loop closes positive</text>
       </g>
     </svg>
-    <figcaption><span class="fig-num">FIG. 9</span>The Helix team's per-agent contribution $N_i W_i S_i$ before and after the three-prompt intervention. The agents marked ● ($a_2, a_3, a_6$) are the targets of P-01, P-02, P-03 respectively. Total moves from $\Sigma_{\mathrm{pre}} = 1.65$ to $\Sigma_{\mathrm{post}} \approx 2.45$, yielding $P^{\ast} \approx 0.71$. Four of seven agents are unchanged; the intervention is genuinely minimum-cost.</figcaption>
+    <figcaption><span class="fig-num">FIG. 9</span>The Helix team's per-agent contribution $N_i W_i S_i$ before and after the three-prompt intervention. The agents marked ● ($a_2, a_3, a_6$) are the targets of P-01, P-02, P-03 respectively. Total moves from $\Sigma_{\mathrm{pre}} = 1.65$ to $\Sigma_{\mathrm{post}} \approx 2.44$, yielding $P^{\ast} \approx 0.70$. Four of seven agents are unchanged.</figcaption>
   </figure>
 
-  <p>Recomputing $P^{\ast}$ post-intervention yields $\approx 0.71$ — a shift of roughly 24 percentage points. The system is now operating in a regime where the imagined reality has a substantially higher probability of crossing into reality, achieved without any change to the underlying affinity graph and without any agent being coerced. The product of OGI is exactly this: the minimum-cost reframing surface that closes the manifestation gap, surfaced as a small number of prompts to the right agents in the right voice.</p>
+  <p>Recomputing $P^{\ast}$ after the three prompts yields $\approx 0.70$, up from 0.47. This is what the model says would follow <em>if</em> all three conversations land as described. It is an illustration with invented numbers, not a result. The feud between $a_2$ and $a_3$ is untouched, and nobody is coerced. The product of OGI is exactly this: the minimum-cost reframing surface that closes the manifestation gap, surfaced as a small number of prompts to the right agents in the right voice.</p>
+
+  <h3 id="s8-limits">8.4 Limits on use</h3>
+
+  <p>A system that models what people want and suggests what to say to them can help a group or manipulate it. The mathematics is the same, so the difference has to come from rules. We hold OGI to five:</p>
+
+  <ul class="plain">
+    <li><strong>Consent.</strong> Nobody is modelled from data they did not agree to share.</li>
+    <li><strong>True statements only.</strong> A prompt may change the frame, never the facts. If the 1.4× figure in P-03 were wrong, sending it would be a lie, not a reframing.</li>
+    <li><strong>It survives being seen.</strong> The person who receives a prompt can ask why they received it and be shown the reasoning. If seeing it would break the effect, it should not be sent.</li>
+    <li><strong>No is an answer.</strong> A refusal is information about the goal. The system updates the plan, not the pressure.</li>
+    <li><strong>No scoring of people.</strong> $A$, power and trust estimates are for planning a conversation. They are not for hiring, pay, promotion or dismissal.</li>
+  </ul>
+
 </section>
 
 <!-- ═══════════════════════ §9 ════════════════════════ -->
 <section id="s9">
-  <h2><span class="section-num">§09</span>Falsifiability &amp; Experimental Roadmap</h2>
+  <h2><span class="section-num">§09</span>Falsifiability and First Evidence</h2>
 
-  <p>This is a working paper, not a finished theory. A paper that does not name what would refute it is not yet a working paper. We therefore proceed in two parts: §9.1 commits, in advance, to the conditions under which each major claim of this framework should be retracted or revised; §9.2 specifies six experiments that — performed cleanly — would test each condition.</p>
+  <p>This is a working paper, not a finished theory. A paper that does not name what would refute it is not yet a working paper. We therefore proceed in three parts: §9.1 commits, in advance, to the conditions under which each major claim of this framework should be retracted or revised; §9.2 specifies six experiments that — performed cleanly — would test each condition; §9.3 reports a first, limited test of two claims.</p>
 
   <h3>9.1 Falsification conditions</h3>
 
@@ -2178,7 +2322,7 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
     </li>
     <li>
       <span class="claim-label">P2 · Net-loop closure (§4)</span>
-      <p><em>Falsified if:</em> coordination outcomes in triadic and larger sub-networks track pairwise sign rather than net-loop sign. If a triad with one negative pairwise edge fails at the same rate as a triad with all-negative edges, controlling for net-loop sign, the postulate is wrong. Tested by EXP-01.</p>
+      <p><em>Falsified if:</em> coordination outcomes do not track the net value $\Lambda(\ell)$ of equation (4a). In particular, if long loops with one negative edge fail as often as triangles with one negative edge, structural balance is right and the postulate is wrong. Tested by EXP-01.</p>
     </li>
     <li>
       <span class="claim-label">H1 · Trust asymmetry under power (§6)</span>
@@ -2206,32 +2350,79 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
 
   <ol style="list-style:none; padding-left:0; counter-reset:exp; margin: 28px 0;">
     <li style="counter-increment:exp; padding:16px 0 16px 64px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-01</span>
-      <strong>Net-loop closure in small coordination games.</strong> <em>(Tests P2.)</em> Construct triads and larger sub-networks with one negative pairwise edge and measure whether shared objectives complete at the rate predicted by Postulate 2. Hypothesis: completion rate tracks net-loop sign, not pairwise sign.
+      <span style="position:absolute;left:0;top:18px;font-family:'Geist',sans-serif;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-01</span>
+      <strong>Net-loop closure in small coordination games.</strong> <em>(Tests P2.)</em> Build groups arranged in loops of three and of six, each with one negative edge, and give them a shared objective. Postulate 2 predicts that loops of six finish more often; structural balance predicts no difference. To detect 60% against 40% completion with 80% power at the 5% level takes about 95 groups per arm.
     </li>
     <li style="counter-increment:exp; padding:16px 0 16px 64px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-02</span>
-      <strong>α-coefficient correlation with trust topology.</strong> <em>(Tests P1.)</em> In observational data from coordination efforts, measure the realized $V^{\ast}/V$ ratio at agents at varying graph-distance from a value source, against the local $\rho_+, \rho_-$ density. Fit the parametric form of equations (5)–(7) and recover $\gamma$. Hypothesis: $\gamma \in [3,5]$ and $\alpha_\infty$ correlates positively with $\rho_+$, negatively with $\rho_-$.
+      <span style="position:absolute;left:0;top:18px;font-family:'Geist',sans-serif;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-02</span>
+      <strong>α-coefficient correlation with trust topology.</strong> <em>(Tests P1.)</em> In observational data from coordination efforts, measure the realized $V^{\ast}/V$ ratio at agents at varying graph-distance from a value source, against the local $\rho_+, \rho_-$ density. Fit the parametric form of equations (5)–(7) and recover $\gamma$. Hypothesis: $\gamma$ lies between 2 and 4, and $\alpha_\infty$ correlates positively with $\rho_+$, negatively with $\rho_-$.
     </li>
     <li style="counter-increment:exp; padding:16px 0 16px 64px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-03</span>
-      <strong>Trust asymmetry under power gradient.</strong> <em>(Tests H1.)</em> Measure the rate of trust-breaking actions as a function of the power differential between defector and target. Hypothesis: defection rate decreases monotonically as the target's power exceeds the actor's.
+      <span style="position:absolute;left:0;top:18px;font-family:'Geist',sans-serif;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-03</span>
+      <strong>Trust asymmetry under power gradient.</strong> <em>(Tests H1.)</em> Measure the rate of trust-breaking actions as a function of the power differential between defector and target. Hypothesis: defection falls as the target's power rises, <em>with the actor's own power held fixed</em>. Our first test (§9.3) shows why the last condition is needed.
     </li>
     <li style="counter-increment:exp; padding:16px 0 16px 64px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-04</span>
+      <span style="position:absolute;left:0;top:18px;font-family:'Geist',sans-serif;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-04</span>
       <strong>Awareness as power-multiplier · Seven-axis Loka basis validation.</strong> <em>(Tests H2.)</em> Across a matched population, compute $A(a_i)$ from the four behavioral proxies of §7.4 and measure correlation with network influence, controlling for resources. Separately, (i) recover the coupling matrix $\mathbf{C}_i$ and restoring-force matrix $\Gamma_i$ from observed state-to-state transitions and test the three sign-dependent asymmetries claimed in §7.2; (ii) compute the empirical correlation matrix between Loka-pair complements (Fear↔Truth, Grasping↔Discipline, Anger↔Creation, Pride↔Insight, Indulgence↔Reflection, Desire↔Aspiration, Confusion↔Embodiment) and verify the negative-correlation prediction.
     </li>
     <li style="counter-increment:exp; padding:16px 0 16px 64px; position:relative; border-bottom:1px solid var(--rule);">
-      <span style="position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-05</span>
-      <strong>Manifestation probability calibration.</strong> <em>(Tests E1.)</em> Build a $P^{\ast}$ estimator from observed $(N, W, S)$ trajectories in completed and abandoned coordination efforts. Test out-of-sample predictive validity. Compare the element-wise form (used in §5.1) against alternative scalar specializations.
+      <span style="position:absolute;left:0;top:18px;font-family:'Geist',sans-serif;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-05</span>
+      <strong>Manifestation probability calibration.</strong> <em>(Tests E1.)</em> Build a $P^{\ast}$ estimator from observed $(N, W, S)$ trajectories in completed and abandoned coordination efforts. Test out-of-sample predictive validity. Compare the four forms in §5.2, fix the comparison in advance, and report the calibration of equation (8a).
     </li>
     <li style="counter-increment:exp; padding:16px 0 16px 64px; position:relative;">
-      <span style="position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-06</span>
+      <span style="position:absolute;left:0;top:18px;font-family:'Geist',sans-serif;color:var(--lime);font-size:10px;letter-spacing:0.15em;">EXP-06</span>
       <strong>End-to-end OGI loop, narrow domain.</strong> <em>(Tests S1.)</em> Deploy the OBS → MODEL → GAP → PROMPT loop on a small bounded coordination problem (e.g., a 7–12 agent founding team converging on a product direction; cf. the Helix case in §3.1). Measure $P^{\ast}$ before and after intervention, with no-intervention controls.
     </li>
   </ol>
 
   <p>Of these, EXP-01, EXP-02, and EXP-03 are the cheapest and the most informative — they each test a postulate or heuristic on observational or small-scale data, no system required. EXP-04 is the highest-stakes test for the framework's most original section. EXP-06 is the only experiment that requires the OGI implementation itself.</p>
+
+  <h3 id="s9-evidence">9.3 First evidence from two trust networks</h3>
+
+  <p>Two claims can be probed with public data. Bitcoin OTC and Bitcoin Alpha were marketplaces where members rated how far they trusted each other, from −10 to +10, because trades could not be reversed [18]. We wrote the analysis plan before running it. We used the 46,832 ratings where both people already had a history, and only information from before each rating.</p>
+
+  <p><strong>Harm outweighs help: supported.</strong> We modelled whether a person's next rating is negative from the positive and negative ratings they had already received. Past negatives counted 2.0 times as much as past positives on OTC (95% interval 1.8 to 2.3) and 3.6 times on Alpha (3.0 to 4.4). A value of 1 would have counted against Postulate 1. The two networks disagree on the size, so we claim the direction and not a constant.</p>
+
+  <p><strong>Power protects trust: not supported.</strong> The planned test looked like a success. The more the target's power exceeded the rater's, the fewer negative ratings appeared, in both networks. Then we tried to break it. We split the gap into the two people's own power, and the effect did not come from the target. It came from the rater.</p>
+
+  <figure>
+    <svg viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Effect of power on negative ratings in two networks. Values are in the table below.">
+<circle cx="236" cy="16" r="5" fill="#3FA37C"/><text x="248" y="20" style="font-size:13px">Bitcoin OTC</text><path d="M356 10l6 6-6 6-6-6z" fill="#E2582F"/><text x="368" y="20" style="font-size:13px">Bitcoin Alpha</text>
+<line x1="230" x2="230" y1="40" y2="236" stroke="var(--rule)"/><text x="230" y="254" text-anchor="middle" class="annot" style="font-size:12px">−0.4</text>
+<line x1="298" x2="298" y1="40" y2="236" stroke="var(--rule)"/><text x="298" y="254" text-anchor="middle" class="annot" style="font-size:12px">−0.2</text>
+<line x1="366" x2="366" y1="40" y2="236" stroke="var(--ink-mute)"/><text x="366" y="254" text-anchor="middle" class="annot" style="font-size:12px">0</text>
+<line x1="434" x2="434" y1="40" y2="236" stroke="var(--rule)"/><text x="434" y="254" text-anchor="middle" class="annot" style="font-size:12px">+0.2</text>
+<line x1="502" x2="502" y1="40" y2="236" stroke="var(--rule)"/><text x="502" y="254" text-anchor="middle" class="annot" style="font-size:12px">+0.4</text>
+<line x1="570" x2="570" y1="40" y2="236" stroke="var(--rule)"/><text x="570" y="254" text-anchor="middle" class="annot" style="font-size:12px">+0.6</text>
+<text x="0" y="72" style="font-size:14px">Gap in power</text><text x="0" y="89" class="annot" style="font-size:12px">planned test</text>
+<g><title>Bitcoin OTC, gap in power: -0.17 (95% interval -0.23 to -0.12)</title><rect x="288" y="57" width="39" height="18" fill="transparent"/><line x1="287.8" x2="326.6" y1="66" y2="66" stroke="#3FA37C" stroke-width="2"/><circle cx="307.9" cy="66" r="5" fill="#3FA37C"/></g>
+<g><title>Bitcoin Alpha, gap in power: -0.11 (95% interval -0.22 to -0.02)</title><rect x="292" y="75" width="66" height="18" fill="transparent"/><line x1="291.9" x2="357.8" y1="84" y2="84" stroke="#E2582F" stroke-width="2"/><path d="M327.2 78l6 6-6 6-6-6z" fill="#E2582F"/></g>
+<text x="0" y="138" style="font-size:14px">Target's own power</text><text x="0" y="155" class="annot" style="font-size:12px">follow-up</text>
+<g><title>Bitcoin OTC, target's own power: -0.08 (95% interval -0.18 to +0.05)</title><rect x="303" y="123" width="80" height="18" fill="transparent"/><line x1="303.4" x2="383.3" y1="132" y2="132" stroke="#3FA37C" stroke-width="2"/><circle cx="338.5" cy="132" r="5" fill="#3FA37C"/></g>
+<g><title>Bitcoin Alpha, target's own power: +0.19 (95% interval +0.03 to +0.38)</title><rect x="375" y="141" width="118" height="18" fill="transparent"/><line x1="375.2" x2="493.5" y1="150" y2="150" stroke="#E2582F" stroke-width="2"/><path d="M431.6 144l6 6-6 6-6-6z" fill="#E2582F"/></g>
+<text x="0" y="204" style="font-size:14px">Rater's own power</text><text x="0" y="221" class="annot" style="font-size:12px">follow-up</text>
+<g><title>Bitcoin OTC, rater's own power: +0.25 (95% interval +0.20 to +0.30)</title><rect x="435" y="189" width="35" height="18" fill="transparent"/><line x1="434.7" x2="469.7" y1="198" y2="198" stroke="#3FA37C" stroke-width="2"/><circle cx="450.0" cy="198" r="5" fill="#3FA37C"/></g>
+<g><title>Bitcoin Alpha, rater's own power: +0.42 (95% interval +0.34 to +0.54)</title><rect x="481" y="207" width="69" height="18" fill="transparent"/><line x1="481.3" x2="549.9" y1="216" y2="216" stroke="#E2582F" stroke-width="2"/><path d="M509.5 210l6 6-6 6-6-6z" fill="#E2582F"/></g>
+<text x="230" y="280" class="annot" style="font-size:12px">fewer negative ratings</text><text x="570" y="280" text-anchor="end" class="annot" style="font-size:12px">more negative ratings</text></svg>
+    <figcaption><span class="fig-num">FIG. 10</span>Effect of power on the chance that a rating is negative (log-odds, with 95% intervals). Power is the log of ratings received so far. H1 needs the middle row to sit clearly left of zero. It does not.</figcaption>
+  </figure>
+
+  <div class="table-scroll"><table class="state-matrix">
+    <thead><tr><th>effect on negative ratings</th><th>Bitcoin OTC</th><th>Bitcoin Alpha</th></tr></thead>
+    <tbody>
+      <tr><td>Gap in power (planned)</td><td>−0.17 (−0.23 to −0.12)</td><td>−0.11 (−0.22 to −0.02)</td></tr>
+      <tr><td>Target's own power (follow-up)</td><td>−0.08 (−0.18 to +0.05)</td><td>+0.19 (+0.03 to +0.38)</td></tr>
+      <tr><td>Rater's own power (follow-up)</td><td>+0.25 (+0.20 to +0.31)</td><td>+0.42 (+0.34 to +0.54)</td></tr>
+      <tr><td>Weight of negatives over positives, γ</td><td>2.0 (1.8 to 2.3)</td><td>3.6 (3.0 to 4.4)</td></tr>
+      <tr><td>Ratings used, share negative</td><td>28,916, 10.7%</td><td>17,916, 7.5%</td></tr>
+    </tbody>
+  </table></div>
+
+  <p style="margin-top:18px;"><strong>What this cannot show.</strong> A negative rating is not the same as breaking trust, and a count of ratings is a thin measure of power. Both networks are Bitcoin traders. The data are observational, and the follow-up was written after we saw the first result. This is a reason to design EXP-02 and EXP-03 carefully, not a substitute for them.</p>
+
+  <p>One earlier pilot also missed. We compared a day of public GitHub activity with a typology from a previous version of this work. It found 51% of users staying on course where we had predicted 62%, and none changing direction where we had predicted 31%. A single day is too short to settle it, and that typology is no longer part of the paper.</p>
+
+  <p>The code for every number in this section and in §§5, 7 and 8 is in the <a class="inline-link" href="https://github.com/Ash-code183/ogi.space/tree/main/research">research folder</a>.</p>
 </section>
 
 <!-- ═══════════════════════ §10 ════════════════════════ -->
@@ -2249,16 +2440,60 @@ We proceed from the hypothesis that perceived reality is a simulation, and that 
     <li>Ostrom, E. (1990). <em>Governing the Commons</em>. Cambridge University Press.</li>
     <li>Olivelle, P. (trans.) (1998). <em>The Early Upaniṣads</em>. Oxford University Press. [Māṇḍūkya, Bṛhadāraṇyaka, Chāndogya — for the layered-reality / dream-state passages relevant to §1.]</li>
     <li>Śaṅkara (8th c. CE). <em>Brahma Sūtra Bhāṣya</em>. [For the formal treatment of <em>māyā</em> as projection.]</li>
+    <li>Heider, F. (1946). Attitudes and Cognitive Organization. <em>The Journal of Psychology</em>, 21(1), 107–112.</li>
+    <li>Cartwright, D., &amp; Harary, F. (1956). Structural balance: a generalization of Heider's theory. <em>Psychological Review</em>, 63(5), 277–293.</li>
+    <li>Leskovec, J., Huttenlocher, D., &amp; Kleinberg, J. (2010). Signed networks in social media. <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em>, 1361–1370.</li>
+    <li>Baumeister, R. F., Bratslavsky, E., Finkenauer, C., &amp; Vohs, K. D. (2001). Bad is Stronger than Good. <em>Review of General Psychology</em>, 5(4), 323–370.</li>
+    <li>Slovic, P. (1993). Perceived Risk, Trust, and Democracy. <em>Risk Analysis</em>, 13(6), 675–682.</li>
+    <li>Emerson, R. M. (1962). Power-Dependence Relations. <em>American Sociological Review</em>, 27(1), 31–41.</li>
+    <li>Kremer, M. (1993). The O-Ring Theory of Economic Development. <em>The Quarterly Journal of Economics</em>, 108(3), 551–575.</li>
+    <li>Kumar, S., Spezzano, F., Subrahmanian, V. S., &amp; Faloutsos, C. (2016). Edge Weight Prediction in Weighted Signed Networks. <em>IEEE 16th International Conference on Data Mining</em>, 221–230. Data: Stanford Network Analysis Project.</li>
   </ol>
+</section>
+
+<section id="changes">
+  <h2><span class="section-num">§11</span>Changes since v0.4</h2>
+  <ul class="plain">
+    <li><strong>New evidence.</strong> §9.3 tests two claims on public data. One held. H1 did not, and §6 and §8 no longer rely on it.</li>
+    <li><strong>Corrected numbers.</strong> $P^{\ast}$ after the three prompts is 0.70, not 0.71. By equation (12), awareness is 0.37 for $a_2$ (was 0.48), 0.08 for $a_3$ (was 0.22) and 0.58 for $a_5$ (was 0.62).</li>
+    <li><strong>Withdrawn claim.</strong> v0.4 called the three prompts minimum-cost and said the other four agents were at or near target. Neither was right. §5.1 now gives the rule we use.</li>
+    <li><strong>Definitions.</strong> Net-positive loop (4a), readiness against probability (8a), equilibrium (8b), collapse (11a).</li>
+    <li><strong>Fixed contradiction.</strong> Stability in equation (14) now falls, rather than rises, as the pull toward zero grows.</li>
+    <li><strong>Added.</strong> Related work (§1.1), a robustness check (§5.2) and limits on use (§8.4).</li>
+  </ul>
+
+  <h3>Cite this paper</h3>
+  <pre class="cite">@techreport{sahu2026navigating,
+  author = {Sahu, Shashank},
+  title  = {Navigating the Simulation: A Framework for
+            Orthogonal General Intelligence},
+  type   = {Working paper},
+  number = {v0.5},
+  year   = {2026},
+  url    = {https://ogi.space/whitepaper}
+}</pre>
 </section>
 
 <!-- ─────────────────────── FOOTER ────────────────────── -->
 <footer>
   <span>OGI / 001 · WORKING PAPER</span>
-  <span class="lime">v0.4 · DRAFT</span>
+  <span class="lime">v0.5</span>
 </footer>
 
 </div>
 
+<script>
+// Mark the section being read in the contents rail.
+(() => {
+  const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.hash.slice(1), a]));
+  new Set([...links.keys()].map((id) => document.getElementById(id)).filter(Boolean)).forEach((section) => {
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(section.id).setAttribute('aria-current', 'true');
+    }, { rootMargin: '-20% 0px -75% 0px' }).observe(section);
+  });
+})();
+</script>
 </body>
 </html>
