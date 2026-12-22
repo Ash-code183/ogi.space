@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pre-order · ogi Mk I — Ships Q4 · ogi.space</title>
-<meta name="description" content="Reserve the first ogi Mk I. Wearable orthogonal intelligence. Hand-built eyewear. Ships Q4." />
+<title>ogi Mk I: a glasses concept | ogi.space</title>
+<link rel="canonical" href="https://ogi.space/preorder" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:title" content="ogi Mk I: a glasses concept" />
+<meta property="og:image" content="https://ogi.space/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="A design concept for glasses that show the one prompt worth following. Not on sale yet. Configure a pair and join the list." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -678,6 +683,18 @@
   }
 
   /* ── RESERVE MODAL ── */
+  .concept-note {
+    position: relative; z-index: 2; margin: 104px auto 0; padding: 14px 20px; width: calc(100% - 40px); max-width: 720px;
+    text-align: center; font-size: 16px; color: var(--bone);
+    border: 1px solid var(--ember); border-radius: 12px;
+  }
+  .concept-note + .product-hero { padding-top: 48px; }
+  .list-form { display: grid; gap: 14px; margin-top: 22px; text-align: left; }
+  .list-form label { display: grid; gap: 6px; font-size: 16px; }
+  .list-form input { min-height: 48px; padding: 10px 14px; font: inherit; color: var(--bone); background: var(--void); border: 1px solid rgba(239,231,213,.4); border-radius: 8px; }
+  .list-form [role="status"] { font-size: 16px; }
+  .list-form .bad { color: #FF9A7D; } .list-form .good { color: var(--aurora); }
+  .list-form .trap { position: absolute; left: -9999px; }
   .modal-bg {
     position: fixed; inset: 0;
     background: rgba(6,7,11,0.75);
@@ -761,18 +778,18 @@
 
 <!-- ── NAV ── -->
 <nav class="top">
-  <a href="index.html" class="wordmark">
+  <a href="/" class="wordmark">
     <span class="mark">ogi</span>
     <span class="dot"></span>
     <span class="ext">/ space</span>
   </a>
   <ul>
-    <li><a href="index.html#layer">What it is</a></li>
-    <li><a href="index.html#signal">Why</a></li>
-    <li><a href="index.html#three">How</a></li>
-    <li><a href="index.html#object">Mk I</a></li>
-    <li><a href="whitepaper.html">White paper</a></li>
-    <li><a href="preorder.html" class="active">Pre-order</a></li>
+    <li><a href="/#how">What it is</a></li>
+    <li><a href="/#wrong">Why</a></li>
+    <li><a href="/#team">How</a></li>
+    
+    <li><a href="/whitepaper">White paper</a></li>
+    <li><a href="/preorder" class="active">Mk I</a></li>
   </ul>
   <div class="telemetry">
     <span class="pulse"></span>
@@ -781,6 +798,7 @@
 </nav>
 
 <!-- ── PRODUCT HERO ── -->
+<p class="concept-note">This is a design concept set in 2150. Mk I isn't on sale, and nothing here takes a payment.</p>
 <section class="product-hero">
   <div class="product-hero-grid">
 
@@ -920,7 +938,7 @@
     <!-- Hero Copy -->
     <div class="hero-copy">
       <div class="crumbs">
-        <a href="index.html">ogi.space</a>
+        <a href="/">ogi.space</a>
         <span class="sep">→</span>
         <span>Pre-order · Mk I</span>
       </div>
@@ -1103,7 +1121,7 @@
         </div>
 
         <button class="reserve-btn" id="reserve-btn">
-          Reserve for $215
+          Join the Mk I list
           <span style="font-size: 14px;">→</span>
         </button>
 
@@ -1336,31 +1354,24 @@
   </div>
   <div class="price">$2,<em>150</em></div>
   <button class="cta primary" id="bar-reserve" style="border:0;">
-    <span>Reserve · $215</span>
+    <span>Join the list</span>
     <span class="arrow"></span>
   </button>
 </div>
 
 <!-- ── RESERVE MODAL ── -->
 <div class="modal-bg" id="modal-bg">
-  <div class="modal">
-    <button class="x" id="modal-close">×</button>
-    <div class="modal-kicker">Reservation · received</div>
-    <h3>Welcome to <em>cohort A.</em></h3>
-    <p>
-      A short paper letter is on its way. You will not hear from a machine again — only from one of the six hands, at the next genuine threshold of your instrument.
-    </p>
-    <div class="position">
-      <div>
-        <span class="k">Your number</span>
-        <span class="v">№ <em id="num">042</em></span>
-      </div>
-      <div>
-        <span class="k">Estimated wear</span>
-        <span class="v">Q4 · <em>2150</em></span>
-      </div>
-    </div>
-    <button class="close-btn" id="modal-ok">Close · go quietly</button>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Join the Mk I list">
+    <button class="x" id="modal-close" aria-label="Close">×</button>
+    <h3>Join the <em>Mk I</em> list</h3>
+    <p>Leave your email and we'll write if Mk I gets made. No payment, no obligation.</p>
+    <form class="list-form" id="list-form" novalidate>
+      <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      <input type="hidden" name="goal" id="list-config" />
+      <button class="close-btn" type="submit">Join the list</button>
+      <p id="list-status" role="status"></p>
+    </form>
   </div>
 </div>
 
@@ -1374,28 +1385,25 @@
     <div>
       <h5>The site</h5>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#layer">What it is</a></li>
-        <li><a href="index.html#signal">Why · first contact</a></li>
-        <li><a href="whitepaper.html">White paper</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/#how">What it is</a></li>
+        <li><a href="/#wrong">Why · first contact</a></li>
+        <li><a href="/whitepaper">White paper</a></li>
       </ul>
     </div>
     <div>
       <h5>The Object</h5>
       <ul>
-        <li><a href="preorder.html">Mk I — pre-order</a></li>
+        <li><a href="/preorder">Mk I concept</a></li>
         <li><a href="#specs">Specs</a></li>
-        <li><a href="#">Care &amp; passage</a></li>
-        <li><a href="#">Repair</a></li>
+        
       </ul>
     </div>
     <div>
       <h5>Reserve</h5>
       <ul>
         <li><a href="#configure">Configure</a></li>
-        <li><a href="#">Cohort A status</a></li>
-        <li><a href="#">Letters &amp; ledger</a></li>
-        <li><a href="#">Press the bell</a></li>
+        
       </ul>
     </div>
   </div>
@@ -1537,15 +1545,15 @@
 
   // ── RESERVE flow ──
   const modal = document.getElementById('modal-bg');
-  const num = document.getElementById('num');
   function reserve() {
-    num.textContent = String(40 + Math.floor(Math.random() * 60)).padStart(3, '0');
+    document.getElementById('list-config').value = `Mk I: ${state.finish.name}, ${state.tint.name}, ${state.size.name}${state.engrave ? ', ' + state.engrave : ''}`;
     modal.classList.add('show');
+    modal.querySelector('[name=email]').focus();
   }
   document.getElementById('reserve-btn').addEventListener('click', reserve);
   document.getElementById('bar-reserve').addEventListener('click', reserve);
   document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('show'));
-  document.getElementById('modal-ok').addEventListener('click', () => modal.classList.remove('show'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('show'); });
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
 
   // ── reveal-on-scroll ──
@@ -1567,5 +1575,9 @@
   });
 </script>
 
+<script type="module">
+  import { connectAccess } from "/access-form.js";
+  connectAccess(document.getElementById("list-form"), document.getElementById("list-status"), "mk1");
+</script>
 </body>
 </html>

@@ -3,1202 +3,173 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ogi.space — Orthogonal General Intelligence</title>
-<meta name="description" content="OGI maps the trust, power and awareness manifold across the agents around you, then computes the minimal-cost prompts that move the loop toward the reality you imagine. Orthogonal General Intelligence — the navigation layer for the simulation." />
-
+<title>OGI: the navigation layer for the simulation</title>
+<meta name="description" content="OGI maps the people a goal depends on, finds who is furthest from it, and picks the fewest conversations that bring them in. Try it with your own team." />
+<link rel="canonical" href="https://ogi.space/" />
+<meta name="theme-color" content="#05060A" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ogi.space" />
+<meta property="og:url" content="https://ogi.space/" />
+<meta property="og:title" content="The navigation layer for the simulation" />
+<meta property="og:description" content="Seven people, one goal, three conversations. Try OGI's model with your own team." />
+<meta property="og:image" content="https://ogi.space/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Seven people orbiting a goal, beside the words: The navigation layer for the simulation" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-
-<style>
-  /* ============================================================
-     OGI · SPATIAL EDITION
-     Dark cosmic. Cursor + scroll driven. Zero dependencies.
-     ============================================================ */
-
-  :root {
-    --void:       #05060A;
-    --void-2:     #07080E;
-    --ink:        #0B0D14;
-    --panel:      #11141D;
-    --panel-2:    #161A26;
-    --line:       rgba(239,231,213,0.10);
-    --line-soft:  rgba(239,231,213,0.05);
-    --bone:       #EFE7D5;
-    --bone-mist:  rgba(239,231,213,0.62);
-    --bone-low:   rgba(239,231,213,0.32);
-    --bone-faint: rgba(239,231,213,0.16);
-    --ember:      #FF6F47;
-    --ember-deep: #C44A2C;
-    --ember-glow: rgba(255,111,71,0.45);
-    --aurora:     #B8EBD0;
-    --aurora-glow: rgba(184,235,208,0.4);
-    --violet:     #8A6FFF;
-    --violet-glow: rgba(138,111,255,0.35);
-
-    --display: "Instrument Serif", "Cormorant Garamond", serif;
-    --body:    "Geist", "Helvetica Neue", sans-serif;
-    --mono:    "Geist Mono", "JetBrains Mono", monospace;
-
-    --mx: 0;   /* mouse X normalized -0.5 .. 0.5 */
-    --my: 0;
-    --sp: 0;   /* scroll progress 0..1 */
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--void); color: var(--bone); overflow-x: hidden; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--body);
-    font-size: 16px; line-height: 1.6; font-weight: 400; min-height: 100vh;
-    -webkit-font-smoothing: antialiased; letter-spacing: -0.005em;
-    background:
-      radial-gradient(900px 600px at calc(80% + var(--mx) * 60px) calc(-10% + var(--my) * 40px), rgba(255,111,71,0.10), transparent 60%),
-      radial-gradient(1100px 800px at calc(10% - var(--mx) * 40px) 30%, rgba(184,235,208,0.05), transparent 65%),
-      radial-gradient(1400px 1000px at 50% 110%, rgba(138,111,255,0.06), transparent 60%),
-      linear-gradient(180deg, #04050A 0%, #06070D 50%, #04050A 100%);
-    transition: background 0.6s ease-out;
-  }
-  ::selection { background: rgba(255,111,71,0.35); color: var(--bone); }
-
-  /* ============================================================
-     COSMIC BACKGROUND LAYERS
-     ============================================================ */
-
-  #starfield {
-    position: fixed; inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .nebula {
-    position: fixed; inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      radial-gradient(600px 500px at calc(30% + var(--mx) * 80px) calc(40% + var(--my) * 60px),
-        rgba(138,111,255,0.10), transparent 70%),
-      radial-gradient(700px 600px at calc(70% - var(--mx) * 100px) calc(60% - var(--my) * 80px),
-        rgba(255,111,71,0.07), transparent 70%);
-    mix-blend-mode: screen;
-    transition: background 0.4s ease-out;
-  }
-
-  .field-grid {
-    position: fixed; inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.20;
-    background-image:
-      linear-gradient(to right, rgba(239,231,213,0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(239,231,213,0.025) 1px, transparent 1px);
-    background-size: 88px 88px;
-    background-position: calc(var(--mx) * -30px) calc(var(--my) * -30px);
-    mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 75%);
-    transition: background-position 0.3s ease-out;
-  }
-
-  .scan-line {
-    position: fixed; left: 0; right: 0;
-    top: calc(20% + var(--sp) * 120%);
-    height: 1px; z-index: 3;
-    background: linear-gradient(to right,
-      transparent, rgba(184,235,208,0.45), transparent);
-    pointer-events: none;
-    box-shadow: 0 0 24px rgba(184,235,208,0.3);
-  }
-
-  /* ============================================================
-     NAV
-     ============================================================ */
-
-  nav.top {
-    position: fixed; top: 0; left: 0; right: 0;
-    display: grid; grid-template-columns: 1fr auto 1fr;
-    align-items: center; padding: 18px 36px; z-index: 50;
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    background: linear-gradient(180deg, rgba(5,6,10,0.82), rgba(5,6,10,0));
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .wordmark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--bone); }
-  .wordmark .mark { font-family: var(--display); font-size: 26px; letter-spacing: -0.02em; line-height: 1; }
-  .wordmark .dot {
-    display: inline-block; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--ember);
-    box-shadow: 0 0 12px var(--ember), 0 0 24px var(--ember-glow);
-    transform: translateY(-4px);
-    animation: dot-pulse 3s ease-in-out infinite;
-  }
-  .wordmark .ext { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--bone-low); }
-  nav.top ul { list-style: none; display: flex; gap: 28px; justify-content: center; }
-  nav.top a { color: var(--bone-mist); text-decoration: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; transition: color .3s ease, text-shadow .3s ease; }
-  nav.top a:hover { color: var(--bone); text-shadow: 0 0 12px var(--aurora-glow); }
-  .telemetry { justify-self: end; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--bone-low); display: flex; align-items: center; gap: 12px; }
-  .telemetry .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); animation: pulse 2.4s ease-in-out infinite; }
-  .telemetry .coord { letter-spacing: 0.04em; }
-  .nav-apply {
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--void); background: var(--ember); border: none;
-    padding: 8px 16px; cursor: pointer; transition: all .3s ease;
-    text-decoration: none; display: inline-block;
-  }
-  .nav-apply:hover { background: var(--bone); box-shadow: 0 0 24px var(--ember-glow); }
-
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
-  @keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 12px var(--ember), 0 0 24px var(--ember-glow); } 50% { box-shadow: 0 0 6px var(--ember), 0 0 14px var(--ember-glow); } }
-
-  /* ============================================================
-     SCROLL PROGRESS
-     ============================================================ */
-
-  .scroll-progress {
-    position: fixed; left: 0; bottom: 0; height: 1px; z-index: 60;
-    width: calc(var(--sp) * 100%);
-    background: linear-gradient(to right, var(--ember), var(--aurora));
-    box-shadow: 0 0 8px var(--ember-glow);
-    transition: width 0.1s linear;
-  }
-
-  /* ============================================================
-     SECTION SHELL
-     ============================================================ */
-
-  main { position: relative; z-index: 10; }
-  section {
-    position: relative;
-    min-height: 100vh;
-    padding: 120px 36px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .container { max-width: 1280px; margin: 0 auto; width: 100%; }
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--bone-low);
-    margin-bottom: 18px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before {
-    content: '';
-    width: 24px;
-    height: 1px;
-    background: var(--bone-low);
-  }
-  h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 0.96; }
-  h1 { font-size: clamp(64px, 9vw, 160px); }
-  h2 { font-size: clamp(48px, 6.5vw, 96px); }
-  h3 { font-size: clamp(28px, 3vw, 42px); }
-  p.lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--bone-mist); max-width: 640px; font-weight: 300; }
-
-  /* ============================================================
-     SECTION 1 — HERO
-     ============================================================ */
-
-  #hero {
-    min-height: 110vh;
-    padding-top: 180px;
-    overflow: hidden;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 60px;
-    align-items: end;
-  }
-  .hero-title {
-    transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -18px), 0);
-    transition: transform 0.4s cubic-bezier(.25,.8,.25,1);
-    will-change: transform;
-  }
-  .hero-title h1 .em { color: var(--ember); font-style: italic; }
-  .hero-title h1 .au { color: var(--aurora); }
-  .hero-meta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 56px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
-  }
-  .hero-meta .cell {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--bone-low);
-    letter-spacing: 0.06em;
-  }
-  .hero-meta .cell .val { color: var(--bone); display: block; font-size: 13px; margin-top: 6px; letter-spacing: 0.04em; }
-  .hero-meta .cell .val .em { color: var(--ember); }
-
-  /* Floating asteroids in hero */
-  .hero-asteroids {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-  }
-  .ast {
-    position: absolute;
-    opacity: 0.85;
-    will-change: transform;
-    transition: transform 0.6s cubic-bezier(.25,.8,.25,1);
-  }
-  .ast svg { display: block; filter: drop-shadow(0 0 30px rgba(255,111,71,0.08)); }
-
-  /* ============================================================
-     SECTION 2 — WHAT IS OGI
-     ============================================================ */
-
-  #what {
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(7,8,14,0.6), transparent),
-      transparent;
-  }
-  .what-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .what-copy h2 { margin-bottom: 32px; }
-  .what-copy h2 .em { color: var(--ember); font-style: italic; }
-  .what-copy p { color: var(--bone-mist); margin-bottom: 18px; font-size: 17px; line-height: 1.65; max-width: 520px; }
-  .what-copy p strong { color: var(--bone); font-weight: 500; }
-
-  .glyph-stage {
-    position: relative;
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .glyph-stage svg { width: 100%; height: 100%; max-width: 460px; }
-  .glyph-stage .ring-1 { animation: spin 60s linear infinite; transform-origin: 50% 50%; }
-  .glyph-stage .ring-2 { animation: spin 90s linear infinite reverse; transform-origin: 50% 50%; }
-  .glyph-stage .ring-3 { animation: spin 120s linear infinite; transform-origin: 50% 50%; }
-  .glyph-stage .core {
-    animation: core-pulse 4s ease-in-out infinite;
-    transform-origin: 50% 50%;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes core-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-
-  /* ============================================================
-     SECTION 3 — ASTEROIDS = DECISIONS
-     ============================================================ */
-
-  #asteroids {
-    min-height: 120vh;
-    overflow: hidden;
-  }
-  .ast-intro { max-width: 720px; margin-bottom: 80px; }
-  .ast-intro h2 .em { color: var(--ember); font-style: italic; }
-  .ast-intro h2 .au { color: var(--aurora); }
-
-  .ast-field {
-    position: relative;
-    height: 70vh;
-    min-height: 540px;
-    border-top: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .path-asteroid {
-    position: absolute;
-    width: 220px;
-    transition: transform 0.5s cubic-bezier(.25,.8,.25,1);
-    cursor: pointer;
-    will-change: transform;
-  }
-  .path-asteroid:hover { transform: translate3d(0,0,0) scale(1.06); }
-  .path-asteroid .label {
-    position: absolute;
-    bottom: -56px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--bone-low);
-    white-space: nowrap;
-  }
-  .path-asteroid .label .num {
-    display: block;
-    font-family: var(--display);
-    font-size: 32px;
-    color: var(--ember);
-    letter-spacing: 0;
-    text-transform: none;
-    margin-bottom: 4px;
-    line-height: 1;
-  }
-  .path-asteroid:nth-child(1) { top: 20%; left: 12%; }
-  .path-asteroid:nth-child(2) { top: 35%; left: 42%; width: 260px; }
-  .path-asteroid:nth-child(3) { top: 18%; right: 14%; }
-  .path-asteroid svg { display: block; width: 100%; }
-  .path-asteroid .ring {
-    fill: none;
-    stroke: var(--ember);
-    stroke-width: 1;
-    opacity: 0.6;
-    stroke-dasharray: 4 6;
-    animation: spin 40s linear infinite;
-    transform-origin: 50% 50%;
-  }
-  .path-asteroid:nth-child(2) .ring { stroke: var(--aurora); }
-  .path-asteroid:nth-child(3) .ring { stroke: var(--violet); }
-
-  /* drifting tertiary asteroids */
-  .drift-ast {
-    position: absolute;
-    opacity: 0.45;
-    width: 80px;
-    will-change: transform;
-  }
-
-  /* ============================================================
-     SECTION 4 — CREATURES = OTHER REALITIES
-     ============================================================ */
-
-  #creatures {
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse 100% 80% at 50% 50%, rgba(138,111,255,0.04), transparent 70%);
-  }
-  .creature-intro {
-    max-width: 720px;
-    margin-bottom: 60px;
-  }
-  .creature-intro h2 .au { color: var(--aurora); }
-  .creature-intro h2 .vi { color: var(--violet); font-style: italic; }
-  .creature-stage {
-    position: relative;
-    height: 60vh;
-    min-height: 460px;
-  }
-  .creature {
-    position: absolute;
-    opacity: 0.85;
-    will-change: transform;
-  }
-  .creature svg { display: block; }
-  .creature .body {
-    fill: none;
-    stroke: var(--bone);
-    stroke-width: 1.2;
-    opacity: 0.6;
-  }
-  .creature .glow-node {
-    animation: node-pulse 3s ease-in-out infinite;
-  }
-  @keyframes node-pulse {
-    0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
-    50% { opacity: 0.5; filter: drop-shadow(0 0 14px currentColor); }
-  }
-  @keyframes creature-drift-1 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(40px, -20px); }
-  }
-  @keyframes creature-drift-2 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-30px, 30px); }
-  }
-  @keyframes creature-drift-3 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(20px, 25px); }
-  }
-  .creature.c1 { top: 10%; left: 8%; animation: creature-drift-1 14s ease-in-out infinite; }
-  .creature.c1 .glow-node { color: var(--aurora); fill: var(--aurora); }
-  .creature.c2 { top: 40%; right: 18%; animation: creature-drift-2 18s ease-in-out infinite; }
-  .creature.c2 .glow-node { color: var(--violet); fill: var(--violet); }
-  .creature.c3 { bottom: 5%; left: 36%; animation: creature-drift-3 16s ease-in-out infinite; }
-  .creature.c3 .glow-node { color: var(--ember); fill: var(--ember); }
-
-  /* ============================================================
-     SECTION 5 — TECHNOLOGY (THE OGI ENGINE)
-     ============================================================ */
-
-  #technology {
-    min-height: 110vh;
-  }
-  .tech-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .tech-copy h2 .em { color: var(--ember); font-style: italic; }
-  .tech-copy p { color: var(--bone-mist); max-width: 480px; font-size: 17px; line-height: 1.65; margin-bottom: 24px; }
-  .tech-stack {
-    list-style: none;
-    margin-top: 32px;
-    border-top: 1px solid var(--line);
-  }
-  .tech-stack li {
-    display: grid;
-    grid-template-columns: 60px 1fr auto;
-    gap: 20px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
-    align-items: baseline;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--bone-mist);
-  }
-  .tech-stack .idx { color: var(--ember); }
-  .tech-stack .nm { color: var(--bone); letter-spacing: 0.04em; }
-  .tech-stack .sub { color: var(--bone-low); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
-
-  .engine-stage {
-    position: relative;
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .engine-stage svg { width: 100%; height: 100%; max-width: 600px; overflow: visible; }
-  .engine .arm-1 { animation: spin 30s linear infinite; transform-origin: 50% 50%; }
-  .engine .arm-2 { animation: spin 50s linear infinite reverse; transform-origin: 50% 50%; }
-  .engine .arm-3 { animation: spin 70s linear infinite; transform-origin: 50% 50%; }
-  .engine .heartbeat { animation: core-pulse 2.4s ease-in-out infinite; transform-origin: 50% 50%; }
-  .engine .data-pulse { animation: data-flow 3s linear infinite; }
-  @keyframes data-flow {
-    0% { stroke-dashoffset: 100; opacity: 0; }
-    20% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
-  }
-
-  /* ============================================================
-     SECTION 6 — WORMHOLE / CTA
-     ============================================================ */
-
-  #wormhole {
-    min-height: 110vh;
-    overflow: hidden;
-    text-align: center;
-  }
-  .wormhole-stage {
-    position: relative;
-    height: 60vh;
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 40px;
-  }
-  .wh-svg { width: 100%; max-width: 720px; aspect-ratio: 1; }
-  .wh-ring {
-    fill: none;
-    stroke-width: 1;
-    transform-origin: 50% 50%;
-  }
-  .wormhole-stage .wh-ring:nth-child(1) { stroke: var(--ember); opacity: 0.9; animation: spin 20s linear infinite; }
-  .wormhole-stage .wh-ring:nth-child(2) { stroke: var(--ember); opacity: 0.7; animation: spin 30s linear infinite reverse; }
-  .wormhole-stage .wh-ring:nth-child(3) { stroke: var(--aurora); opacity: 0.5; animation: spin 45s linear infinite; }
-  .wormhole-stage .wh-ring:nth-child(4) { stroke: var(--violet); opacity: 0.4; animation: spin 60s linear infinite reverse; }
-  .wormhole-stage .wh-ring:nth-child(5) { stroke: var(--bone-faint); animation: spin 80s linear infinite; }
-  .wh-core {
-    fill: var(--void);
-    stroke: var(--ember);
-    filter: drop-shadow(0 0 40px var(--ember-glow));
-    animation: core-pulse 4s ease-in-out infinite;
-    transform-origin: 50% 50%;
-  }
-
-  .cta-copy { max-width: 640px; margin: 0 auto; }
-  .cta-copy h2 { margin-bottom: 20px; }
-  .cta-copy h2 .em { color: var(--ember); font-style: italic; }
-  .cta-copy p { color: var(--bone-mist); margin-bottom: 36px; font-size: 18px; }
-  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-    padding: 16px 32px; cursor: pointer;
-    text-decoration: none;
-    transition: all .3s ease;
-    border: none;
-  }
-  .btn-primary {
-    color: var(--void); background: var(--ember);
-    box-shadow: 0 0 0 var(--ember-glow);
-  }
-  .btn-primary:hover { background: var(--bone); box-shadow: 0 0 32px var(--ember-glow); transform: translateY(-2px); }
-  .btn-ghost {
-    color: var(--bone); background: transparent; border: 1px solid var(--bone-faint);
-  }
-  .btn-ghost:hover { border-color: var(--bone); background: rgba(239,231,213,0.04); }
-
-  /* ============================================================
-     FOOTER
-     ============================================================ */
-
-  footer {
-    position: relative; z-index: 10;
-    padding: 60px 36px 40px;
-    border-top: 1px solid var(--line);
-    background: rgba(5,6,10,0.7);
-    backdrop-filter: blur(8px);
-  }
-  .foot-grid {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--bone-low);
-  }
-  .foot-grid a { color: var(--bone-mist); text-decoration: none; transition: color .3s; }
-  .foot-grid a:hover { color: var(--bone); }
-
-  /* ============================================================
-     RESPONSIVE
-     ============================================================ */
-
-  @media (max-width: 900px) {
-    nav.top { padding: 14px 20px; }
-    nav.top ul { display: none; }
-    section { padding: 80px 20px; }
-    .what-grid, .tech-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-meta { grid-template-columns: 1fr; }
-    .path-asteroid:nth-child(1), .path-asteroid:nth-child(3) { width: 140px; }
-    .path-asteroid:nth-child(2) { width: 180px; }
-    .glyph-stage svg, .engine-stage svg { max-width: 320px; }
-  }
-
-  /* ============================================================
-     ACCESSIBILITY
-     ============================================================ */
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-    .hero-title { transform: none !important; }
-    .ast, .creature, .drift-ast { transform: none !important; }
-  }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+<link rel="modulepreload" href="/engine.js" />
+<script type="module" src="/app.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"ogi.space","alternateName":"Orthogonal General Intelligence","url":"https://ogi.space/"},
+{"@type":"ScholarlyArticle","headline":"Navigating the Simulation: A Framework for Orthogonal General Intelligence","author":{"@type":"Person","name":"Shashank Sahu"},"datePublished":"2026-04-28","url":"https://ogi.space/whitepaper"}
+]}
+</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ============================================================
-     COSMIC BACKGROUND LAYERS
-     ============================================================ -->
+<header class="nav">
+  <a class="logo" href="/" aria-label="ogi.space home"><img src="/logo.png" width="67" height="43" alt="ogi" /></a>
+  <nav aria-label="Main">
+    <a href="#team">Try your team</a>
+    <a href="#how">How it works</a>
+    <a href="/whitepaper">Paper</a>
+  </nav>
+  <a class="btn small" href="#access">Get early access</a>
+</header>
 
-<canvas id="starfield"></canvas>
-<div class="nebula"></div>
-<div class="field-grid"></div>
-<div class="scan-line"></div>
+<main id="main">
 
-<!-- ============================================================
-     NAV
-     ============================================================ -->
-
-<nav class="top">
-  <a class="wordmark" href="#hero">
-    <span class="mark">ogi<span class="dot"></span></span>
-    <span class="ext">space</span>
-  </a>
-  <ul>
-    <li><a href="#what">What</a></li>
-    <li><a href="#asteroids">Decisions</a></li>
-    <li><a href="#creatures">Realities</a></li>
-    <li><a href="#technology">Engine</a></li>
-    <li><a href="whitepaper.html">Paper</a></li>
-  </ul>
-  <div class="telemetry">
-    <span class="pulse"></span>
-    <span class="coord">LAT 42.0°N · LON 71.5°W</span>
-    <a class="nav-apply" href="#wormhole">Early Access</a>
-  </div>
-</nav>
-
-<div class="scroll-progress"></div>
-
-<main>
-
-<!-- ============================================================
-     SECTION 1 — HERO
-     ============================================================ -->
-
-<section id="hero">
-  <div class="hero-asteroids" id="heroAsts">
-    <!-- Asteroids injected by JS -->
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <h1 id="title">The navigation layer for the simulation</h1>
+    <p class="lede">Every goal depends on people who want different things. OGI maps them, finds who is furthest away, and picks the fewest conversations that bring them in.</p>
+    <div class="actions">
+      <a class="btn" href="#team">Try it with your team</a>
+      <a class="quiet" href="/whitepaper">Read the paper</a>
+    </div>
   </div>
 
-  <div class="container">
-    <div class="hero-title">
-      <div class="eyebrow">Orthogonal General Intelligence · v0.1</div>
-      <h1>
-        The navigation<br>
-        layer for the<br>
-        <span class="em">simulation</span>.
-      </h1>
-      <div class="hero-meta">
-        <div class="cell">
-          REALITY → NEXT STEPS
-          <span class="val">OGI surfaces the <span class="em">minimal-cost</span> prompts that bend your reality toward a higher-probability one.</span>
-        </div>
-        <div class="cell">
-          STATUS
-          <span class="val">Closed beta · early access open</span>
-        </div>
-        <div class="cell">
-          TELEMETRY
-          <span class="val">Currently tracking <span class="em">∞</span> possible futures</span>
-        </div>
+  <figure class="orbit">
+    <svg id="helix" viewBox="-320 -320 640 640" role="img" aria-labelledby="helix-desc"></svg>
+    <figcaption id="helix-desc">Seven people around one product launch. The further out someone sits, the less the launch gives them right now.</figcaption>
+  </figure>
+
+  <div class="console">
+    <div class="score">
+      <output id="helix-score">47%</output>
+      <span id="helix-status">of the way to a team that ships</span>
+    </div>
+    <div class="prompts" role="group" aria-label="Conversations to have">
+      <button type="button" aria-pressed="false" data-prompt="cto">
+        <strong>Talk to the CTO</strong>
+        <span>“This is the frontier project you've been missing. The model, the architecture and the evals are your call.”</span>
+      </button>
+      <button type="button" aria-pressed="false" data-prompt="vpe">
+        <strong>Have the CEO talk to the VP Eng</strong>
+        <span>“You'd build a new organisation from zero, and it would be yours.”</span>
+      </button>
+      <button type="button" aria-pressed="false" data-prompt="gtm">
+        <strong>Talk to the head of sales</strong>
+        <span>“This doesn't eat your pipeline. It could grow each account about 1.4 times.”</span>
+      </button>
+    </div>
+    <p class="note">Tap a conversation to have it. This is Project Helix, the worked example in the paper. The dashed line is a feud between the CTO and the VP Eng. Nobody fixes it, and the team still gets there.</p>
+  </div>
+</section>
+
+<section id="team" aria-labelledby="team-title">
+  <div class="head">
+    <h2 id="team-title">Now try it with your people</h2>
+    <p>Add whoever your goal depends on and guess how far their needs, wants and skills are covered. The same equation tells you who to talk to first.</p>
+  </div>
+  <div class="bench">
+    <form id="team-form" autocomplete="off">
+      <label class="goal">What are you trying to make happen?
+        <input id="goal" type="text" maxlength="80" placeholder="Ship the beta by March" />
+      </label>
+      <ul id="people"></ul>
+      <div class="actions">
+        <button type="button" class="btn ghost small" id="add">Add a person</button>
+        <button type="button" class="btn ghost small" id="share">Copy link to this team</button>
+        <span id="share-status" role="status"></span>
       </div>
+      <p class="note">Your team stays in this browser. The link carries it after the # sign, which is never sent to our server.</p>
+    </form>
+    <div class="reading">
+      <svg id="mine" viewBox="-320 -320 640 640" role="img" aria-label="Your team around your goal"></svg>
+      <div class="score"><output id="mine-score"></output><span id="mine-status"></span></div>
+      <ol id="moves" aria-live="polite"></ol>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     SECTION 2 — WHAT IS OGI
-     ============================================================ -->
-
-<section id="what">
-  <div class="container">
-    <div class="what-grid">
-      <div class="what-copy">
-        <div class="eyebrow">/ what.is</div>
-        <h2>An <span class="em">orthogonal</span> intelligence — perpendicular to the path you're on.</h2>
-        <p><strong>OGI reads your present reality</strong> — your decisions, dependencies, what you've built, who you know, where you are — and computes the trajectory you're already on.</p>
-        <p><strong>Then it computes the minimal-cost prompts</strong> — for you, and for the agents around you — that move the loop toward the reality you actually want to inhabit. Not optimization. Not advice. Navigation.</p>
-        <p>Most intelligence answers <em>"what is true."</em> OGI answers <em>"what comes next, for me."</em></p>
-      </div>
-
-      <div class="glyph-stage">
-        <svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
-          <!-- outer ring -->
-          <g class="ring-3">
-            <circle r="92" fill="none" stroke="rgba(239,231,213,0.12)" stroke-width="0.4" stroke-dasharray="2 4"/>
-            <circle cx="92" cy="0" r="2" fill="#B8EBD0"/>
-            <circle cx="-65" cy="65" r="1.4" fill="rgba(239,231,213,0.5)"/>
-          </g>
-          <!-- mid ring -->
-          <g class="ring-2">
-            <circle r="68" fill="none" stroke="rgba(184,235,208,0.25)" stroke-width="0.6"/>
-            <line x1="-68" y1="0" x2="68" y2="0" stroke="rgba(184,235,208,0.15)" stroke-width="0.4"/>
-            <circle cx="-68" cy="0" r="2.5" fill="#FF6F47"/>
-          </g>
-          <!-- inner ring (the trajectory layer) -->
-          <g class="ring-1">
-            <circle r="42" fill="none" stroke="rgba(255,111,71,0.35)" stroke-width="0.7"/>
-            <path d="M -42 0 Q -20 -30, 0 -10 T 42 0" fill="none" stroke="#FF6F47" stroke-width="1.2" stroke-linecap="round"/>
-            <circle cx="42" cy="0" r="3" fill="#FF6F47"/>
-            <!-- three forward branch markers -->
-            <circle cx="58" cy="-12" r="1.8" fill="#EFE7D5"/>
-            <circle cx="62" cy="0" r="1.8" fill="#EFE7D5"/>
-            <circle cx="58" cy="12" r="1.8" fill="#EFE7D5"/>
-            <line x1="42" y1="0" x2="58" y2="-12" stroke="rgba(239,231,213,0.4)" stroke-width="0.4"/>
-            <line x1="42" y1="0" x2="62" y2="0" stroke="rgba(239,231,213,0.4)" stroke-width="0.4"/>
-            <line x1="42" y1="0" x2="58" y2="12" stroke="rgba(239,231,213,0.4)" stroke-width="0.4"/>
-          </g>
-          <!-- core -->
-          <g class="core">
-            <circle r="14" fill="rgba(255,111,71,0.08)" stroke="#FF6F47" stroke-width="0.6"/>
-            <circle r="4" fill="#FF6F47"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+<section id="how" aria-labelledby="how-title">
+  <div class="head">
+    <h2 id="how-title">What OGI does, in order</h2>
+    <p>It works as a loop. Every conversation changes the picture, so it looks again.</p>
+  </div>
+  <ol class="loop">
+    <li><h3>Observe</h3><p>Learn what each person needs, wants and can do, with their consent. No covert monitoring.</p></li>
+    <li><h3>Model</h3><p>Work out who trusts whom, who has power, and who sees the whole picture.</p></li>
+    <li><h3>Find the gap</h3><p>Compare where people stand today with where they'd have to be for the goal to hold.</p></li>
+    <li><h3>Prompt</h3><p>Suggest the fewest messages that close the gap, who should send each one, and how to put it.</p></li>
+  </ol>
+  <div class="forces">
+    <div><h3>Trust</h3><p>Builds slowly in both directions, and one betrayal can erase many good turns. It decides which messages are believed.</p></div>
+    <div><h3>Power</h3><p>People rarely break trust with someone more powerful. That's why the CEO, not the CTO, talks to the VP Eng.</p></div>
+    <div><h3>Awareness</h3><p>Some people see the system they're in and some see only their part. It decides whether to bring a vision or a number.</p></div>
   </div>
 </section>
 
-<!-- ============================================================
-     SECTION 3 — ASTEROIDS = DECISIONS
-     ============================================================ -->
-
-<section id="asteroids">
-  <div class="container">
-    <div class="ast-intro">
-      <div class="eyebrow">/ navigation.coordinates</div>
-      <h2>Every reality has <span class="em">three</span> coordinates that <span class="au">matter.</span></h2>
-      <p class="lede">OGI doesn't optimize for engagement. It maps the three hidden coordinates of the simulation — trust between agents, power across the network, awareness of the system itself — and shows you where you stand. The rest is noise.</p>
-    </div>
-
-    <div class="ast-field" id="astField">
-      <a class="path-asteroid" href="#what">
-        <svg viewBox="-110 -110 220 220" xmlns="http://www.w3.org/2000/svg">
-          <circle class="ring" r="100"/>
-          <g>
-            <path d="M -60 -20 Q -70 -50, -40 -65 Q -10 -80, 25 -70 Q 60 -55, 70 -30 Q 80 0, 65 30 Q 50 60, 15 70 Q -25 75, -55 55 Q -80 35, -75 0 Q -75 -10, -60 -20 Z"
-                  fill="rgba(20,22,32,0.95)" stroke="#FF6F47" stroke-width="1.2"/>
-            <circle cx="-20" cy="-30" r="6" fill="rgba(255,111,71,0.18)" stroke="#FF6F47" stroke-width="0.6"/>
-            <circle cx="20" cy="10" r="3" fill="rgba(255,111,71,0.3)"/>
-            <circle cx="-40" cy="25" r="2" fill="rgba(255,111,71,0.5)"/>
-            <circle cx="35" cy="-25" r="1.5" fill="#FF6F47"/>
-          </g>
-        </svg>
-        <div class="label"><span class="num">01</span>Trust</div>
-      </a>
-
-      <a class="path-asteroid" href="#what">
-        <svg viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg">
-          <circle class="ring" r="120"/>
-          <g>
-            <path d="M -75 -10 Q -90 -60, -45 -85 Q 0 -100, 50 -85 Q 95 -65, 100 -20 Q 105 30, 75 60 Q 40 95, -10 95 Q -65 90, -90 50 Q -105 10, -95 -25 Q -90 -8, -75 -10 Z"
-                  fill="rgba(20,22,32,0.95)" stroke="#B8EBD0" stroke-width="1.2"/>
-            <circle cx="-30" cy="-40" r="10" fill="rgba(184,235,208,0.12)" stroke="#B8EBD0" stroke-width="0.6"/>
-            <circle cx="25" cy="20" r="5" fill="rgba(184,235,208,0.25)"/>
-            <circle cx="-55" cy="35" r="3" fill="rgba(184,235,208,0.4)"/>
-            <circle cx="50" cy="-30" r="2" fill="#B8EBD0"/>
-            <circle cx="0" cy="60" r="2.5" fill="rgba(184,235,208,0.5)"/>
-          </g>
-        </svg>
-        <div class="label"><span class="num">02</span>Power</div>
-      </a>
-
-      <a class="path-asteroid" href="#what">
-        <svg viewBox="-110 -110 220 220" xmlns="http://www.w3.org/2000/svg">
-          <circle class="ring" r="100"/>
-          <g>
-            <path d="M -50 -25 Q -75 -55, -35 -75 Q 5 -85, 45 -65 Q 75 -40, 70 -5 Q 80 30, 50 60 Q 15 80, -20 65 Q -60 50, -75 15 Q -80 -10, -65 -20 Q -55 -22, -50 -25 Z"
-                  fill="rgba(20,22,32,0.95)" stroke="#8A6FFF" stroke-width="1.2"/>
-            <circle cx="-15" cy="-25" r="5" fill="rgba(138,111,255,0.2)" stroke="#8A6FFF" stroke-width="0.6"/>
-            <circle cx="25" cy="15" r="3" fill="rgba(138,111,255,0.35)"/>
-            <circle cx="-40" cy="30" r="2" fill="rgba(138,111,255,0.5)"/>
-            <circle cx="40" cy="-20" r="1.5" fill="#8A6FFF"/>
-          </g>
-        </svg>
-        <div class="label"><span class="num">03</span>Awareness</div>
-      </a>
-
-      <!-- drifting tertiary asteroids -->
-      <svg class="drift-ast" style="top: 60%; left: 22%;" viewBox="-40 -40 80 80">
-        <path d="M -22 -8 Q -28 -22, -10 -28 Q 10 -30, 24 -18 Q 30 -2, 22 14 Q 8 26, -12 22 Q -28 12, -28 -2 Q -25 -7, -22 -8 Z"
-              fill="rgba(15,17,25,0.85)" stroke="rgba(239,231,213,0.18)" stroke-width="0.8"/>
-        <circle cx="-5" cy="-8" r="2" fill="rgba(239,231,213,0.12)"/>
-      </svg>
-      <svg class="drift-ast" style="top: 75%; right: 28%;" viewBox="-40 -40 80 80">
-        <path d="M -18 -15 Q -32 -8, -28 8 Q -18 25, 0 28 Q 22 25, 28 8 Q 32 -10, 18 -22 Q 0 -32, -18 -15 Z"
-              fill="rgba(15,17,25,0.85)" stroke="rgba(239,231,213,0.16)" stroke-width="0.8"/>
-        <circle cx="8" cy="5" r="1.8" fill="rgba(239,231,213,0.15)"/>
-      </svg>
-      <svg class="drift-ast" style="top: 8%; right: 38%; width: 60px;" viewBox="-40 -40 80 80">
-        <path d="M -22 -5 Q -28 -22, -8 -28 Q 14 -30, 26 -14 Q 32 4, 22 18 Q 6 28, -16 22 Q -32 10, -25 -3 Z"
-              fill="rgba(15,17,25,0.85)" stroke="rgba(255,111,71,0.2)" stroke-width="0.8"/>
-      </svg>
-    </div>
+<section id="wrong" aria-labelledby="wrong-title">
+  <div class="head">
+    <h2 id="wrong-title">How we'd know we're wrong</h2>
+    <p>This is a working paper, not a proven result. It says in advance what would sink each claim, and proposes six experiments to find out.</p>
   </div>
+  <dl class="claims">
+    <div><dt>A team can succeed with a feud inside it</dt><dd>Wrong if groups with one bad relationship fail as often as groups where every relationship is bad.</dd></div>
+    <div><dt>Power protects trust</dt><dd>Wrong if people betray the powerful as often as they betray everyone else.</dd></div>
+    <div><dt>The percentage means something</dt><dd>Wrong if the score can't tell projects that finish from projects that don't, on data it hasn't seen.</dd></div>
+    <div><dt>The conversations work</dt><dd>Wrong if teams that follow OGI's prompts do no better than teams that don't.</dd></div>
+  </dl>
+  <a class="quiet" href="/whitepaper">Read all six in the paper</a>
 </section>
 
-<!-- ============================================================
-     SECTION 4 — CREATURES / OTHER REALITIES
-     ============================================================ -->
-
-<section id="creatures">
-  <div class="container">
-    <div class="creature-intro">
-      <div class="eyebrow">/ manifestation</div>
-      <h2>The realities you <span class="au">imagine</span> — and the ones that <span class="vi">cross over</span>.</h2>
-      <p class="lede">Not every imagination becomes reality. The ones that do require a population of agents whose needs, wants and skills — when looped through trust and power — close net-positive. OGI maps that loop. Imagination is the bridge between the reality you have and the reality you can manifest.</p>
-    </div>
-
-    <div class="creature-stage">
-      <!-- Creature 1 — long sinuous filament -->
-      <div class="creature c1">
-        <svg width="320" height="180" viewBox="-160 -90 320 180" xmlns="http://www.w3.org/2000/svg">
-          <path class="body" d="M -150 -20 Q -120 -50, -80 -30 Q -40 -15, -10 -40 Q 30 -65, 70 -45 Q 110 -25, 140 -50"/>
-          <path class="body" d="M -150 -20 Q -135 0, -130 25" opacity="0.4"/>
-          <path class="body" d="M -10 -40 Q -5 -20, -15 5" opacity="0.4"/>
-          <path class="body" d="M 70 -45 Q 80 -25, 65 0" opacity="0.4"/>
-          <circle class="glow-node" cx="-150" cy="-20" r="3"/>
-          <circle class="glow-node" cx="-10" cy="-40" r="2.5"/>
-          <circle class="glow-node" cx="140" cy="-50" r="3.5"/>
-          <circle cx="-80" cy="-30" r="1.5" fill="rgba(184,235,208,0.5)"/>
-          <circle cx="30" cy="-65" r="1.5" fill="rgba(184,235,208,0.5)"/>
-          <circle cx="110" cy="-25" r="1" fill="rgba(184,235,208,0.4)"/>
-        </svg>
-      </div>
-
-      <!-- Creature 2 — jellyfish-like form -->
-      <div class="creature c2">
-        <svg width="200" height="280" viewBox="-100 -140 200 280" xmlns="http://www.w3.org/2000/svg">
-          <path class="body" d="M -70 -80 Q -90 -50, -70 -20 L -65 0 Q -68 30, -55 60 Q -45 95, -30 120"/>
-          <path class="body" d="M -40 -100 Q -55 -70, -40 -40 L -35 -10 Q -42 25, -30 55 Q -22 90, -15 120"/>
-          <path class="body" d="M 0 -110 Q -8 -75, 0 -40 L 5 -8 Q -2 25, 8 55 Q 12 90, 18 120"/>
-          <path class="body" d="M 40 -100 Q 55 -70, 40 -40 L 35 -10 Q 42 25, 30 55 Q 25 90, 20 120"/>
-          <path class="body" d="M 70 -80 Q 90 -50, 70 -20 L 65 0 Q 68 30, 55 60 Q 45 95, 35 120"/>
-          <!-- cap -->
-          <path class="body" d="M -75 -85 Q -40 -115, 0 -112 Q 40 -115, 75 -85" stroke-width="1.5"/>
-          <ellipse cx="0" cy="-95" rx="55" ry="14" fill="none" stroke="rgba(239,231,213,0.25)" stroke-width="0.5"/>
-          <circle class="glow-node" cx="-30" cy="-92" r="2"/>
-          <circle class="glow-node" cx="0" cy="-100" r="3"/>
-          <circle class="glow-node" cx="30" cy="-92" r="2"/>
-        </svg>
-      </div>
-
-      <!-- Creature 3 — geometric / segmented entity -->
-      <div class="creature c3">
-        <svg width="260" height="160" viewBox="-130 -80 260 160" xmlns="http://www.w3.org/2000/svg">
-          <path class="body" d="M -120 0 L -90 -25 L -60 0 L -30 -25 L 0 0 L 30 -25 L 60 0 L 90 -25 L 120 0"/>
-          <path class="body" d="M -120 0 L -90 25 L -60 0 L -30 25 L 0 0 L 30 25 L 60 0 L 90 25 L 120 0"/>
-          <path class="body" d="M -120 0 L -110 -45" opacity="0.5"/>
-          <path class="body" d="M 120 0 L 110 -45" opacity="0.5"/>
-          <circle class="glow-node" cx="-120" cy="0" r="2.5"/>
-          <circle class="glow-node" cx="0" cy="0" r="3.5"/>
-          <circle class="glow-node" cx="120" cy="0" r="2.5"/>
-          <circle cx="-60" cy="0" r="1.5" fill="rgba(255,111,71,0.6)"/>
-          <circle cx="60" cy="0" r="1.5" fill="rgba(255,111,71,0.6)"/>
-          <text x="0" y="55" font-family="Geist Mono" font-size="8" fill="rgba(255,111,71,0.5)"
-                text-anchor="middle" letter-spacing="3">∴ ENTITY-03 ∴</text>
-        </svg>
-      </div>
-    </div>
+<section id="access" aria-labelledby="access-title">
+  <div class="head">
+    <h2 id="access-title">Bring us a goal that's stuck</h2>
+    <p>OGI is in closed beta. Tell us what you're trying to make happen and we'll write when there's a place.</p>
   </div>
-</section>
-
-<!-- ============================================================
-     SECTION 5 — TECHNOLOGY / THE OGI ENGINE
-     ============================================================ -->
-
-<section id="technology">
-  <div class="container">
-    <div class="tech-grid">
-      <div class="tech-copy">
-        <div class="eyebrow">/ the.engine</div>
-        <h2>Four operations, one <span class="em">loop</span>.</h2>
-        <p>OGI runs on a stack designed for one task: model the agents around you, compute the gap to the reality you imagine, and emit the minimal-cost prompts that close it — while preserving trust and balancing power.</p>
-        <p>No chatbot. No surveillance. Just navigation.</p>
-
-        <ol class="tech-stack">
-          <li><span class="idx">01</span><span><span class="nm">OBSERVE</span> <span class="sub">Collect context on each agent — needs, wants, skills — without coercive surveillance</span></span><span class="sub">v0.4</span></li>
-          <li><span class="idx">02</span><span><span class="nm">MODEL</span> <span class="sub">Estimate the trust × power × awareness manifold across the population</span></span><span class="sub">v0.3</span></li>
-          <li><span class="idx">03</span><span><span class="nm">GAP</span> <span class="sub">Compute the distance from current state ⟨N, W, S⟩ to the equilibrium your imagination requires</span></span><span class="sub">v0.2</span></li>
-          <li><span class="idx">04</span><span><span class="nm">PROMPT</span> <span class="sub">Emit the minimal-cost set of prompts that close the gap, preserve trust, balance power</span></span><span class="sub">v0.5</span></li>
-        </ol>
-      </div>
-
-      <div class="engine-stage">
-        <svg viewBox="-150 -150 300 300" xmlns="http://www.w3.org/2000/svg" class="engine">
-          <!-- arm 3 (outermost) -->
-          <g class="arm-3">
-            <circle r="140" fill="none" stroke="rgba(239,231,213,0.10)" stroke-width="0.4" stroke-dasharray="1 3"/>
-            <circle cx="140" cy="0" r="3" fill="#B8EBD0"/>
-            <circle cx="-99" cy="99" r="2" fill="#EFE7D5"/>
-            <circle cx="-99" cy="-99" r="2" fill="#8A6FFF"/>
-            <text x="146" y="3" font-family="Geist Mono" font-size="7" fill="rgba(184,235,208,0.7)" letter-spacing="1">06·FEEDBACK</text>
-          </g>
-          <!-- arm 2 -->
-          <g class="arm-2">
-            <circle r="105" fill="none" stroke="rgba(255,111,71,0.20)" stroke-width="0.5"/>
-            <circle cx="105" cy="0" r="3.5" fill="#FF6F47"/>
-            <circle cx="-74" cy="74" r="2.5" fill="rgba(255,111,71,0.7)"/>
-            <circle cx="-74" cy="-74" r="2.5" fill="rgba(255,111,71,0.7)"/>
-            <text x="111" y="3" font-family="Geist Mono" font-size="7" fill="rgba(255,111,71,0.8)" letter-spacing="1">04·SELECT</text>
-          </g>
-          <!-- arm 1 (innermost) -->
-          <g class="arm-1">
-            <circle r="70" fill="none" stroke="rgba(184,235,208,0.30)" stroke-width="0.6"/>
-            <circle cx="70" cy="0" r="3" fill="#B8EBD0"/>
-            <circle cx="-49" cy="49" r="2" fill="rgba(184,235,208,0.7)"/>
-            <circle cx="-49" cy="-49" r="2" fill="rgba(184,235,208,0.7)"/>
-            <line x1="70" y1="0" x2="105" y2="-12" stroke="rgba(184,235,208,0.4)" stroke-width="0.4" class="data-pulse" stroke-dasharray="2 3"/>
-          </g>
-
-          <!-- spokes -->
-          <line x1="-150" y1="0" x2="150" y2="0" stroke="rgba(239,231,213,0.06)" stroke-width="0.3"/>
-          <line x1="0" y1="-150" x2="0" y2="150" stroke="rgba(239,231,213,0.06)" stroke-width="0.3"/>
-
-          <!-- core -->
-          <g class="heartbeat">
-            <circle r="32" fill="rgba(255,111,71,0.06)" stroke="#FF6F47" stroke-width="0.6"/>
-            <circle r="20" fill="rgba(255,111,71,0.10)"/>
-            <circle r="8" fill="#FF6F47"/>
-            <text x="0" y="3" font-family="Geist Mono" font-size="6" fill="#05060A" text-anchor="middle" letter-spacing="0.5">OGI</text>
-          </g>
-
-          <!-- corner labels -->
-          <text x="-148" y="-138" font-family="Geist Mono" font-size="6" fill="rgba(239,231,213,0.3)" letter-spacing="1">ENGINE · v0.1</text>
-          <text x="86" y="148" font-family="Geist Mono" font-size="6" fill="rgba(239,231,213,0.3)" letter-spacing="1">RUNNING</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     SECTION 6 — WORMHOLE / CTA
-     ============================================================ -->
-
-<section id="wormhole">
-  <div class="container">
-    <div class="wormhole-stage">
-      <svg class="wh-svg" viewBox="-200 -200 400 400" xmlns="http://www.w3.org/2000/svg">
-        <circle class="wh-ring" r="180"/>
-        <circle class="wh-ring" r="150"/>
-        <circle class="wh-ring" r="120"/>
-        <circle class="wh-ring" r="90"/>
-        <circle class="wh-ring" r="60"/>
-        <!-- inward spirals -->
-        <g opacity="0.6">
-          <path d="M 180 0 Q 140 60, 60 60 T -30 -30" fill="none" stroke="rgba(255,111,71,0.5)" stroke-width="0.6"/>
-          <path d="M -180 0 Q -140 -60, -60 -60 T 30 30" fill="none" stroke="rgba(184,235,208,0.4)" stroke-width="0.6"/>
-          <path d="M 0 180 Q -60 140, -60 60 T 30 -30" fill="none" stroke="rgba(138,111,255,0.4)" stroke-width="0.6"/>
-        </g>
-        <circle class="wh-core" r="32"/>
-        <text x="0" y="4" font-family="Instrument Serif" font-size="20" fill="#FF6F47" text-anchor="middle" font-style="italic">OGI</text>
-      </svg>
-    </div>
-
-    <div class="cta-copy">
-      <div class="eyebrow" style="justify-content: center;">/ early.access</div>
-      <h2>Enter the <span class="em">next</span> reality.</h2>
-      <p>Closed beta is opening in waves. Early access locks your slot, your starting state, and the first prompts OGI computes for the agents around you.</p>
-      <div class="cta-buttons">
-        <a class="btn btn-primary" href="preorder.html">Request Early Access</a>
-        <a class="btn btn-ghost" href="whitepaper.html">Read the paper</a>
-      </div>
-    </div>
-  </div>
+  <form id="access-form" novalidate>
+    <label>Email
+      <input name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="access-status" />
+    </label>
+    <label>What are you trying to make happen? <span>(optional)</span>
+      <textarea name="goal" rows="3" maxlength="500"></textarea>
+    </label>
+    <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    <button class="btn" type="submit">Get early access</button>
+    <p id="access-status" role="status"></p>
+  </form>
 </section>
 
 </main>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
-
 <footer>
-  <div class="foot-grid">
-    <div>ogi.space · Orthogonal General Intelligence · est. 2026</div>
-    <div style="display:flex; gap: 24px;">
-      <a href="whitepaper.html">Whitepaper</a>
-      <a href="preorder.html">Early Access</a>
-      <a href="mailto:hello@ogi.space">hello@ogi.space</a>
-    </div>
-  </div>
+  <p>Orthogonal General Intelligence, 2026</p>
+  <nav aria-label="Footer">
+    <a href="/whitepaper">Paper</a>
+    <a href="/preorder">Mk I glasses concept</a>
+    <a href="https://github.com/Ash-code183/ogi-ising-simulation">Simulation code</a>
+    <a href="mailto:hello@ogi.space">hello@ogi.space</a>
+  </nav>
 </footer>
-
-<!-- ============================================================
-     JS — STARFIELD + CURSOR + SCROLL DRIVERS
-     ============================================================ -->
-
-<script>
-(() => {
-  'use strict';
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const touch = matchMedia('(hover: none)').matches;
-  const root = document.documentElement;
-
-  // ----- Cursor driver -------------------------------------------------------
-  let mx = 0, my = 0, tmx = 0, tmy = 0;
-  if (!touch) {
-    window.addEventListener('mousemove', (e) => {
-      tmx = (e.clientX / window.innerWidth) - 0.5;
-      tmy = (e.clientY / window.innerHeight) - 0.5;
-    }, { passive: true });
-  }
-
-  // ----- Scroll driver -------------------------------------------------------
-  let sp = 0;
-  const updateSp = () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    sp = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-    root.style.setProperty('--sp', sp.toFixed(4));
-  };
-  window.addEventListener('scroll', updateSp, { passive: true });
-  window.addEventListener('resize', updateSp, { passive: true });
-  updateSp();
-
-  // ----- Animation loop: smooth-follow cursor → CSS vars --------------------
-  function tick() {
-    // smooth interp
-    mx += (tmx - mx) * 0.08;
-    my += (tmy - my) * 0.08;
-    root.style.setProperty('--mx', mx.toFixed(4));
-    root.style.setProperty('--my', my.toFixed(4));
-
-    // hero asteroid parallax (read mx/my, apply per element)
-    if (!reduce) {
-      const asts = document.querySelectorAll('#heroAsts .ast');
-      asts.forEach((el, i) => {
-        const depth = parseFloat(el.dataset.depth || '1');
-        const baseX = parseFloat(el.dataset.x || '0');
-        const baseY = parseFloat(el.dataset.y || '0');
-        const tx = mx * 80 * depth;
-        const ty = my * 60 * depth + sp * -200 * depth;
-        el.style.transform = `translate3d(${baseX + tx}px, ${baseY + ty}px, 0) rotate(${sp * 90 * depth}deg)`;
-      });
-
-      // drifting asteroids in section 3
-      const drifts = document.querySelectorAll('.drift-ast');
-      drifts.forEach((el, i) => {
-        const phase = (Date.now() / 6000 + i * 0.7) % (Math.PI * 2);
-        el.style.transform = `translate3d(${Math.sin(phase) * 18 + mx * 30}px, ${Math.cos(phase) * 14 + my * 24}px, 0) rotate(${phase * 20}deg)`;
-      });
-
-      // path-asteroids: cursor gravity
-      const pathAsts = document.querySelectorAll('.path-asteroid');
-      pathAsts.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = (window.innerWidth / 2 + tmx * window.innerWidth) - cx;
-        const dy = (window.innerHeight / 2 + tmy * window.innerHeight) - cy;
-        const dist = Math.sqrt(dx*dx + dy*dy);
-        const pull = Math.min(20, 6000 / Math.max(120, dist));
-        const px = (dx / dist) * pull || 0;
-        const py = (dy / dist) * pull || 0;
-        el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
-      });
-    }
-
-    requestAnimationFrame(tick);
-  }
-  if (!reduce) requestAnimationFrame(tick);
-
-  // ----- Hero asteroids: inject + position -----------------------------------
-  const heroStage = document.getElementById('heroAsts');
-  if (heroStage) {
-    const asteroidSVG = (variant) => {
-      const palettes = [
-        { stroke: 'rgba(255,111,71,0.55)', fill: 'rgba(20,22,32,0.6)', dot: 'rgba(255,111,71,0.7)' },
-        { stroke: 'rgba(184,235,208,0.4)', fill: 'rgba(15,17,25,0.6)', dot: 'rgba(184,235,208,0.6)' },
-        { stroke: 'rgba(138,111,255,0.45)', fill: 'rgba(15,17,25,0.6)', dot: 'rgba(138,111,255,0.6)' },
-        { stroke: 'rgba(239,231,213,0.22)', fill: 'rgba(15,17,25,0.7)', dot: 'rgba(239,231,213,0.4)' },
-      ];
-      const p = palettes[variant % palettes.length];
-      const shapes = [
-        'M -50 -18 Q -68 -42, -32 -55 Q 8 -65, 38 -50 Q 62 -28, 55 5 Q 48 35, 18 48 Q -22 55, -48 32 Q -68 8, -60 -10 Z',
-        'M -44 -22 Q -60 -48, -22 -58 Q 18 -65, 48 -42 Q 65 -18, 52 12 Q 38 42, 5 50 Q -32 52, -55 30 Q -68 8, -58 -12 Z',
-        'M -52 -10 Q -70 -38, -28 -52 Q 12 -62, 45 -48 Q 70 -22, 58 12 Q 42 42, 8 50 Q -30 55, -55 32 Q -72 5, -55 -10 Z'
-      ];
-      const shape = shapes[variant % shapes.length];
-      return `<svg viewBox="-80 -70 160 140" xmlns="http://www.w3.org/2000/svg">
-        <path d="${shape}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1"/>
-        <circle cx="-15" cy="-18" r="4" fill="${p.dot}" opacity="0.4"/>
-        <circle cx="14" cy="8" r="2.5" fill="${p.dot}" opacity="0.6"/>
-        <circle cx="-25" cy="20" r="1.5" fill="${p.dot}"/>
-      </svg>`;
-    };
-
-    // positions: { x%, y%, scale, depth, variant }
-    const placements = [
-      { x: 8,  y: 18, s: 1.0, d: 0.5, v: 0 },
-      { x: 78, y: 12, s: 0.7, d: 0.8, v: 1 },
-      { x: 88, y: 38, s: 1.3, d: 0.3, v: 2 },
-      { x: 5,  y: 58, s: 0.9, d: 1.0, v: 3 },
-      { x: 65, y: 62, s: 0.6, d: 1.2, v: 0 },
-      { x: 38, y: 78, s: 1.1, d: 0.6, v: 1 },
-      { x: 25, y: 38, s: 0.5, d: 1.4, v: 3 },
-    ];
-    placements.forEach((pl) => {
-      const div = document.createElement('div');
-      div.className = 'ast';
-      div.dataset.depth = pl.d;
-      div.dataset.x = '0';
-      div.dataset.y = '0';
-      div.style.left = pl.x + '%';
-      div.style.top = pl.y + '%';
-      div.style.width = (90 * pl.s) + 'px';
-      div.innerHTML = asteroidSVG(pl.v);
-      heroStage.appendChild(div);
-    });
-  }
-
-  // ----- Starfield canvas ----------------------------------------------------
-  const canvas = document.getElementById('starfield');
-  const ctx = canvas.getContext('2d');
-  let stars = [];
-  let dpr = Math.min(2, window.devicePixelRatio || 1);
-
-  const resize = () => {
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    ctx.scale(dpr, dpr);
-    buildStars();
-  };
-
-  const buildStars = () => {
-    stars = [];
-    const layers = [
-      { count: 220, depth: 0.2, size: 0.6, color: 'rgba(239,231,213,0.55)' },
-      { count: 120, depth: 0.5, size: 0.9, color: 'rgba(239,231,213,0.75)' },
-      { count: 50,  depth: 1.0, size: 1.3, color: 'rgba(184,235,208,0.85)' },
-      { count: 20,  depth: 1.4, size: 1.8, color: 'rgba(255,111,71,0.85)' },
-    ];
-    layers.forEach(L => {
-      for (let i = 0; i < L.count; i++) {
-        stars.push({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * (window.innerHeight * 4), // tall field for scroll parallax
-          s: L.size * (0.6 + Math.random() * 0.8),
-          d: L.depth,
-          c: L.color,
-          tw: Math.random() * Math.PI * 2,  // twinkle phase
-        });
-      }
-    });
-  };
-
-  const drawStars = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const t = Date.now() / 1000;
-    const scrollOff = window.scrollY;
-    stars.forEach(st => {
-      // cursor parallax + scroll parallax (deeper = more)
-      const px = st.x + mx * 30 * st.d;
-      const py = (st.y - scrollOff * st.d * 0.4) % (window.innerHeight * 4);
-      const yy = py < 0 ? py + window.innerHeight * 4 : py;
-      if (yy < -10 || yy > window.innerHeight + 10) return;
-
-      const twinkle = 0.55 + Math.sin(t * 1.6 + st.tw) * 0.45;
-      ctx.globalAlpha = twinkle;
-      ctx.fillStyle = st.c;
-
-      // cross-shaped star for bigger ones
-      if (st.s > 1.0) {
-        ctx.fillRect(px - st.s, yy - 0.3, st.s * 2, 0.6);
-        ctx.fillRect(px - 0.3, yy - st.s, 0.6, st.s * 2);
-      } else {
-        ctx.beginPath();
-        ctx.arc(px, yy, st.s, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-    ctx.globalAlpha = 1;
-  };
-
-  let last = 0;
-  const drawLoop = (now) => {
-    if (now - last > 33) { // ~30fps for starfield
-      drawStars();
-      last = now;
-    }
-    requestAnimationFrame(drawLoop);
-  };
-
-  if (!reduce) {
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    requestAnimationFrame(drawLoop);
-  } else {
-    // reduced-motion: paint once
-    resize();
-    drawStars();
-  }
-
-})();
-</script>
-
 </body>
 </html>

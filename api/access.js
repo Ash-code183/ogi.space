@@ -1,0 +1,50 @@
+// Early-access sign-ups. Stores to Upstash Redis when its two env vars are set.
+// Without them it answers 503 and the page offers an email instead, so nobody
+// is ever told they are on a list they are not on.
+const url = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const token = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+
+async function redis(commands) {
+  const res = await fetch(`${url()}/pipeline`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token()}` },
+    body: JSON.stringify(commands),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!res.ok) throw new Error(`redis ${res.status}`);
+  const rows = await res.json();
+  const failed = rows.find((r) => r.error);
+  if (failed) throw new Error(failed.error);
+  return rows.map((r) => r.result);
+}
+
+export async function POST(request) {
+  const raw = await request.text();
+  if (raw.length > 4000) return reply(413, { error: 'too_long' });
+  let body;
+  try { body = JSON.parse(raw); } catch { return reply(400, { error: 'bad_request' }); }
+  if (!body || typeof body !== 'object') return reply(400, { error: 'bad_request' });
+
+  const email = String(body.email || '').trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400, { error: 'email' });
+  if (body.website) return reply(200, { ok: true }); // honeypot: only bots fill it
+  if (!url() || !token()) return reply(503, { error: 'not_configured' });
+
+  const ip = (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
+  const lead = {
+    goal: String(body.goal || '').trim().slice(0, 500),
+    source: body.source === 'mk1' ? 'mk1' : 'access',
+    at: new Date().toISOString(),
+  };
+  try {
+    const key = `ogi:rate:${ip}`;
+    const [hits] = await redis([['INCR', key], ['EXPIRE', key, 3600, 'NX']]);
+    if (hits > 10) return reply(429, { error: 'rate' });
+    await redis([['HSET', 'ogi:leads', `${lead.source}:${email}`, JSON.stringify(lead)]]);
+  } catch (err) {
+    console.error('access: store failed', err.message);
+    return reply(502, { error: 'store' });
+  }
+  return reply(200, { ok: true });
+}

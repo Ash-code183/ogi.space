@@ -4,6 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Navigating the Simulation — A Framework for Orthogonal General Intelligence</title>
+<meta name="description" content="A framework for modelling needs, wants, skills, trust, power and awareness between people, and the case for an intelligence that helps them reach shared goals. Working paper v0.4." />
+<link rel="canonical" href="https://ogi.space/whitepaper" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Navigating the Simulation: A Framework for Orthogonal General Intelligence" />
+<meta property="og:image" content="https://ogi.space/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -700,6 +707,15 @@ svg .accent { fill: var(--lime); }
   .meta { flex-direction: column; gap: 6px; }
 }
 
+@media (max-width: 640px) { table.axis-table, .case table { display: block; overflow-x: auto; } .case p .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; } }
+/* KaTeX's hidden screen-reader copy is absolutely positioned; keep it inside its equation */
+.katex, .katex-display { position: relative; }
+/* long equations scroll inside their own line instead of widening the page */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.site-links { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 40px; }
+.site-links img { display: block; }
+.site-links a { color: var(--ink); }
+
 /* selection */
 ::selection { background: var(--lime); color: var(--bg); }
 
@@ -708,6 +724,11 @@ svg .accent { fill: var(--lime); }
 <body>
 
 <div class="page">
+
+<nav class="site-links" aria-label="Site">
+  <a href="/" aria-label="ogi.space home"><img src="/logo.png" width="67" height="43" alt="ogi" /></a>
+  <a href="/#team">Try the model with your team</a>
+</nav>
 
 <!-- ─────────────────────── HEADER ────────────────────── -->
 <header class="hero">
