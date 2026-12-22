@@ -1,0 +1,6 @@
+{
+  "name": "ogi-space",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

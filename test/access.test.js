@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { POST } from '../api/access.js';
+
+const send = (body, raw) => POST(new Request('https://x.test/api/access', { method: 'POST', body: raw ?? JSON.stringify(body), headers: { 'x-forwarded-for': '1.2.3.4' } }));
+const clear = () => { delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN; };
+const configure = () => { process.env.KV_REST_API_URL = 'https://redis.test'; process.env.KV_REST_API_TOKEN = 't'; };
+
+test('never claims success without a store', async () => { clear(); assert.equal((await send({ email: 'a@b.co' })).status, 503); });
+test('rejects bad input', async () => {
+  assert.equal((await send({ email: 'nope' })).status, 400);
+  assert.equal((await send(null, '{')).status, 400);
+  assert.equal((await send(null, 'null')).status, 400);
+  assert.equal((await send(null, 'x'.repeat(5000))).status, 413);
+});
+test('stores a lead', async (t) => {
+  configure(); const calls = [];
+  t.mock.method(globalThis, 'fetch', async (_u, o) => { const c = JSON.parse(o.body); calls.push(c); return Response.json(c.map(() => ({ result: 1 }))); });
+  assert.equal((await send({ email: ' A@B.co ', goal: 'x', source: 'mk1' })).status, 200);
+  assert.equal(calls[1][0][2], 'mk1:a@b.co');
+  clear();
+});
+test('rate limit, store failure and command error are reported', async (t) => {
+  configure();
+  const m = t.mock.method(globalThis, 'fetch', async () => Response.json([{ result: 11 }, { result: 0 }]));
+  assert.equal((await send({ email: 'a@b.co' })).status, 429);
+  m.mock.mockImplementation(async () => new Response('', { status: 500 }));
+  t.mock.method(console, 'error', () => {});
+  assert.equal((await send({ email: 'a@b.co' })).status, 502);
+  m.mock.mockImplementation(async () => Response.json([{ error: 'ERR' }]));
+  assert.equal((await send({ email: 'a@b.co' })).status, 502);
+  clear();
+});
