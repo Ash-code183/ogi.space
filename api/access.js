@@ -48,3 +48,18 @@ export async function POST(request) {
   }
   return reply(200, { ok: true });
 }
+
+// Vercel Cron calls this once a day (see vercel.json). Upstash deletes a free
+// database after about 30 days without requests, and this read prevents that.
+export async function GET(request) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) return reply(401, { error: 'unauthorized' });
+  if (!url() || !token()) return reply(503, { error: 'not_configured' });
+  try {
+    const [leads] = await redis([['HLEN', 'ogi:leads']]);
+    return reply(200, { ok: true, leads });
+  } catch (err) {
+    console.error('access: daily check failed', err.message);
+    return reply(502, { error: 'store' });
+  }
+}

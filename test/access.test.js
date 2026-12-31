@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { POST } from '../api/access.js';
+import { GET, POST } from '../api/access.js';
 
 const send = (body, raw) => POST(new Request('https://x.test/api/access', { method: 'POST', body: raw ?? JSON.stringify(body), headers: { 'x-forwarded-for': '1.2.3.4' } }));
 const clear = () => { delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN; };
@@ -30,4 +30,19 @@ test('rate limit, store failure and command error are reported', async (t) => {
   m.mock.mockImplementation(async () => Response.json([{ error: 'ERR' }]));
   assert.equal((await send({ email: 'a@b.co' })).status, 502);
   clear();
+});
+test('daily check needs the secret and reports the store', async (t) => {
+  const check = (auth) => GET(new Request('https://x.test/api/access', { headers: auth ? { authorization: auth } : {} }));
+  clear(); delete process.env.CRON_SECRET;
+  assert.equal((await check('Bearer undefined')).status, 401);
+  process.env.CRON_SECRET = 's';
+  assert.equal((await check()).status, 401);
+  assert.equal((await check('Bearer s')).status, 503);
+  configure();
+  const m = t.mock.method(globalThis, 'fetch', async () => Response.json([{ result: 3 }]));
+  assert.deepEqual(await (await check('Bearer s')).json(), { ok: true, leads: 3 });
+  t.mock.method(console, 'error', () => {});
+  m.mock.mockImplementation(async () => new Response('', { status: 500 }));
+  assert.equal((await check('Bearer s')).status, 502);
+  delete process.env.CRON_SECRET; clear();
 });

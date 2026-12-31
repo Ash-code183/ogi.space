@@ -12,11 +12,18 @@ Static site plus one Vercel function. No build step and no dependencies.
 
 Run the tests with `npm test`. Run the site with `vercel dev`.
 
-## Turn on sign-up storage
+## Sign-up storage
 
-Connect an Upstash Redis store to the Vercel project (Storage tab). It sets
-`KV_REST_API_URL` and `KV_REST_API_TOKEN`. Leads land in the hash `ogi:leads`.
-Until then the form says the details were not saved and offers an email instead.
+Sign-ups go to the Upstash Redis database `ogi-signups` (free plan, auto-upgrade
+off), connected through the Vercel project's Storage tab. They land in the hash
+`ogi:leads`, one field per form and email. If the database is missing or down,
+the form says the details were not saved and offers an email instead.
+
+Upstash deletes a free database after about 30 days without requests, so Vercel
+Cron reads it once a day (`crons` in `vercel.json`, protected by `CRON_SECRET`).
+
+The development environment uses the same database, so a sign-up made under
+`vercel dev` lands in the real list.
 
 ## Reproduce the paper's numbers
 
