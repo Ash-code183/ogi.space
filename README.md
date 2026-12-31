@@ -23,6 +23,10 @@ Upstash deletes a free database after about 30 days without requests, so Vercel
 Cron checks it once a day (`crons` in `vercel.json`, protected by `CRON_SECRET`)
 and writes the time to `ogi:last-check`.
 
+A timer on the levio server (`ogi-check.timer`, 07:30 UTC, files in
+`~/ops/ogi-check`) reads that time and posts one alert to the owner's Telegram
+#CEO topic when the check has failed two days running.
+
 The development environment uses the same database, so a sign-up made under
 `vercel dev` lands in the real list.
 
