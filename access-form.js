@@ -23,18 +23,14 @@ export function connectAccess(form, status, source) {
       });
       if (res.ok) {
         form.reset();
-        say('good', "You're on the list. We'll write to you from hello@ogi.space.");
+        say('good', source === 'mk1' ? "You're on the list. We'll write if Mk I gets made." : "You're on the list. We'll write when there's a place.");
       } else if (res.status === 400) {
         say('bad', "That email address didn't work. Check it and try again.");
       } else if (res.status === 429) {
-        say('bad', 'Too many tries from this network. Wait an hour, or email hello@ogi.space.');
+        say('bad', 'Too many tries from this network. Wait an hour, then try again.');
       } else throw new Error(res.status);
     } catch {
-      const link = document.createElement('a');
-      const subject = source === 'mk1' ? 'Mk I glasses' : 'OGI early access';
-      link.href = `mailto:hello@ogi.space?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${goal}\n\nReply to: ${email.value}`)}`;
-      link.textContent = 'Send it by email instead';
-      say('bad', "You're not on the list yet: we couldn't save your details. ", link);
+      say('bad', "You're not on the list yet: we couldn't save your details. Try again in a few minutes.");
     } finally {
       button.disabled = false;
     }
