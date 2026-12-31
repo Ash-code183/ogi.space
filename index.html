@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OGI: the navigation layer for the simulation</title>
-<meta name="description" content="OGI maps the people a goal depends on, finds who is furthest from it, and picks the fewest conversations that bring them in. Try it with your own team." />
+<meta name="description" content="OGI maps the people a goal depends on, finds who is furthest from it, and picks the few conversations that would move it most. Try it with your own team." />
 <link rel="canonical" href="https://ogi.space/" />
 <meta name="theme-color" content="#05060A" />
 <meta property="og:type" content="website" />
@@ -49,7 +49,7 @@
 <section class="hero" aria-labelledby="title">
   <div class="hero-copy">
     <h1 id="title">The navigation layer for the simulation</h1>
-    <p class="lede">Every goal depends on people who want different things. OGI maps them, finds who is furthest away, and picks the fewest conversations that bring them in.</p>
+    <p class="lede">Every goal depends on people who want different things. OGI maps them, finds who is furthest away, and picks the few conversations that would move it most.</p>
     <div class="actions">
       <a class="btn" href="#team">Try it with your team</a>
       <a class="quiet" href="/whitepaper">Read the paper</a>
@@ -80,7 +80,7 @@
         <span>“This doesn't eat your pipeline. It could grow each account about 1.4 times.”</span>
       </button>
     </div>
-    <p class="note">Tap a conversation to have it. This is Project Helix, the worked example in the paper. The dashed line is a feud between the CTO and the VP Eng. Nobody fixes it, and the team still gets there.</p>
+    <p class="note">Tap a conversation to have it. This is Project Helix, an invented team from the paper, with invented numbers. The dashed line is a feud between the CTO and the VP Eng. Nobody fixes it, and the model's score still rises to 70%.</p>
   </div>
 </section>
 
@@ -112,17 +112,17 @@
 
 <section id="how" aria-labelledby="how-title">
   <div class="head">
-    <h2 id="how-title">What OGI does, in order</h2>
-    <p>It works as a loop. Every conversation changes the picture, so it looks again.</p>
+    <h2 id="how-title">How OGI is designed to work</h2>
+    <p>This is the loop the paper describes. What you can use today is the scoring tool above, with numbers you enter yourself.</p>
   </div>
   <ol class="loop">
     <li><h3>Observe</h3><p>Learn what each person needs, wants and can do, with their consent. No covert monitoring.</p></li>
     <li><h3>Model</h3><p>Work out who trusts whom, who has power, and who sees the whole picture.</p></li>
     <li><h3>Find the gap</h3><p>Compare where people stand today with where they'd have to be for the goal to hold.</p></li>
-    <li><h3>Prompt</h3><p>Suggest the fewest messages that close the gap, who should send each one, and how to put it.</p></li>
+    <li><h3>Prompt</h3><p>Suggest a few messages that would close most of the gap, who should send each one, and how to put it.</p></li>
   </ol>
   <div class="forces">
-    <div><h3>Trust</h3><p>Builds slowly in both directions, and one betrayal can erase many good turns. It decides which messages are believed.</p></div>
+    <div><h3>Trust</h3><p>Slow to build and easy to lose. One bad turn outweighs a good one. It decides which messages are believed.</p></div>
     <div><h3>Power</h3><p>Decides who can stall a goal and who can carry it. The CEO talks to the VP Eng because the CTO is on the other side of the feud.</p></div>
     <div><h3>Awareness</h3><p>Some people see the system they're in and some see only their part. It decides whether to bring a vision or a number.</p></div>
   </div>
@@ -134,7 +134,7 @@
     <p>This is a working paper, not a proven result. It says in advance what would sink each claim, and proposes six experiments to find out.</p>
   </div>
   <dl class="claims">
-    <div><dt>A team can succeed with a feud inside it</dt><dd>Wrong if groups with one bad relationship fail as often as groups where every relationship is bad.</dd></div>
+    <div><dt>A team can succeed with a feud inside it</dt><dd>Wrong if a large group with one feud fails as often as a small group with one feud.</dd></div>
     <div><dt>Harm outweighs help</dt><dd>Wrong if one bad turn costs no more than one good turn earns. <strong>Held in our first test</strong>, on two public trust networks.</dd></div>
     <div><dt>Power protects trust</dt><dd>Wrong if people turn on the powerful as often as on everyone else. <strong>Not supported by our first test</strong>, so nothing here relies on it.</dd></div>
     <div><dt>The percentage means something</dt><dd>Wrong if the score can't tell projects that finish from projects that don't, on data it hasn't seen.</dd></div>
@@ -146,7 +146,7 @@
 <section id="access" aria-labelledby="access-title">
   <div class="head">
     <h2 id="access-title">Bring us a goal that's stuck</h2>
-    <p>OGI is in closed beta. Tell us what you're trying to make happen and we'll write when there's a place.</p>
+    <p>OGI isn't open yet. Tell us what you're trying to make happen and we'll write when there's a place.</p>
   </div>
   <form id="access-form" novalidate>
     <label>Email
@@ -168,8 +168,7 @@
   <nav aria-label="Footer">
     <a href="/whitepaper">Paper</a>
     <a href="/preorder">Mk I glasses concept</a>
-    <a href="https://github.com/Ash-code183/ogi-ising-simulation">Simulation code</a>
-    <a href="mailto:hello@ogi.space">hello@ogi.space</a>
+    <a href="https://github.com/Ash-code183/ogi-ising-simulation">Earlier pilot code</a>
   </nav>
 </footer>
 </body>

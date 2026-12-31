@@ -1,5 +1,5 @@
 // Early-access sign-ups. Stores to Upstash Redis when its two env vars are set.
-// Without them it answers 503 and the page offers an email instead, so nobody
+// Without them it answers 503 and the page says nothing was saved, so nobody
 // is ever told they are on a list they are not on.
 const url = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const token = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;

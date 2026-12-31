@@ -17,7 +17,7 @@ Run the tests with `npm test`. Run the site with `vercel dev`.
 Sign-ups go to the Upstash Redis database `ogi-signups` (free plan, auto-upgrade
 off), connected through the Vercel project's Storage tab. They land in the hash
 `ogi:leads`, one field per form and email. If the database is missing or down,
-the form says the details were not saved and offers an email instead.
+the form says the details were not saved.
 
 Upstash deletes a free database after about 30 days without requests, so Vercel
 Cron checks it once a day (`crons` in `vercel.json`, protected by `CRON_SECRET`)
