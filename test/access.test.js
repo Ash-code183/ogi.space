@@ -39,7 +39,7 @@ test('daily check needs the secret and reports the store', async (t) => {
   assert.equal((await check()).status, 401);
   assert.equal((await check('Bearer s')).status, 503);
   configure();
-  const m = t.mock.method(globalThis, 'fetch', async () => Response.json([{ result: 3 }]));
+  const m = t.mock.method(globalThis, 'fetch', async (_u, o) => { assert.equal(JSON.parse(o.body)[1][1], 'ogi:last-check'); return Response.json([{ result: 3 }, { result: 'OK' }]); });
   assert.deepEqual(await (await check('Bearer s')).json(), { ok: true, leads: 3 });
   t.mock.method(console, 'error', () => {});
   m.mock.mockImplementation(async () => new Response('', { status: 500 }));

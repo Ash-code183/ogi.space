@@ -20,7 +20,8 @@ off), connected through the Vercel project's Storage tab. They land in the hash
 the form says the details were not saved and offers an email instead.
 
 Upstash deletes a free database after about 30 days without requests, so Vercel
-Cron reads it once a day (`crons` in `vercel.json`, protected by `CRON_SECRET`).
+Cron checks it once a day (`crons` in `vercel.json`, protected by `CRON_SECRET`)
+and writes the time to `ogi:last-check`.
 
 The development environment uses the same database, so a sign-up made under
 `vercel dev` lands in the real list.
