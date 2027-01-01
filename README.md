@@ -30,6 +30,18 @@ A timer on the levio server (`ogi-check.timer`, 07:30 UTC, files in
 The development environment uses the same database, so a sign-up made under
 `vercel dev` lands in the real list.
 
+## Form opens
+
+The first time someone enters a field, the form adds one to today's count in the
+hash `ogi:opens` (field `YYYY-MM-DD:access` or `YYYY-MM-DD:mk1`, UTC). It counts
+once per page view, skips automated browsers, and saves nothing about the visitor
+in the count. As with sign-ups, a network address is held for an hour to limit
+repeats. Print opens by day and the sign-up total:
+
+```
+vercel env run -e development -- node scripts/funnel.mjs
+```
+
 ## Reproduce the paper's numbers
 
 ```

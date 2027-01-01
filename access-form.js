@@ -1,6 +1,16 @@
 // Shared by the home page and the Mk I page.
 export function connectAccess(form, status, source) {
   const say = (kind, ...parts) => { status.className = kind; status.replaceChildren(...parts); };
+  // Count one form open per page view: the first time someone enters a field. No cookie, and a failure changes nothing.
+  form.addEventListener('focusin', () => {
+    if (navigator.webdriver) return; // automated tests
+    fetch('/api/access', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: 'open', source }),
+      keepalive: true,
+    }).catch(() => {});
+  }, { once: true });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = form.elements.email;
