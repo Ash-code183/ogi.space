@@ -20,6 +20,21 @@ test('stores a lead', async (t) => {
   assert.equal(calls[1][0][2], 'mk1:a@b.co');
   clear();
 });
+test('counts a form open by day and form, and stores no lead', async (t) => {
+  clear(); assert.equal((await send({ event: 'open' })).status, 503);
+  configure(); const calls = [];
+  const m = t.mock.method(globalThis, 'fetch', async (_u, o) => { const c = JSON.parse(o.body); calls.push(...c); return Response.json(c.map(() => ({ result: 1 }))); });
+  assert.equal((await send({ event: 'open', source: 'mk1', email: 'a@b.co' })).status, 200);
+  assert.deepEqual(calls.at(-1), ['HINCRBY', 'ogi:opens', `${new Date().toISOString().slice(0, 10)}:mk1`, 1]);
+  assert.ok(!JSON.stringify(calls).includes('ogi:leads') && !JSON.stringify(calls).includes('a@b.co'));
+  assert.ok(!calls.some((c) => c[1].startsWith('ogi:rate:'))); // opens do not use up sign-up tries
+  m.mock.mockImplementation(async () => Response.json([{ result: 21 }, { result: 0 }]));
+  assert.equal((await send({ event: 'open' })).status, 429);
+  m.mock.mockImplementation(async () => new Response('', { status: 500 }));
+  t.mock.method(console, 'error', () => {});
+  assert.equal((await send({ event: 'open' })).status, 502);
+  clear();
+});
 test('rate limit, store failure and command error are reported', async (t) => {
   configure();
   const m = t.mock.method(globalThis, 'fetch', async () => Response.json([{ result: 11 }, { result: 0 }]));
